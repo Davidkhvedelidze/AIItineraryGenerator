@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TrackedPlannerLink } from "@/components/analytics/TrackedPlannerLink";
 import { CalendarCheck, ExternalLink, Wand2 } from "lucide-react";
 import { normalizeExternalUrl } from "@/lib/utils";
 
@@ -36,13 +36,14 @@ export function TourCTA({ tripadvisorUrl, directBookingEnabled = true }: TourCTA
               Request Direct Booking
             </a>
           ) : null}
-          <Link
+          <TrackedPlannerLink
             href="/#trip-planner"
+            clickLocation="tour_cta"
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border bg-background px-4 py-3 text-sm font-semibold transition hover:bg-muted"
           >
             <Wand2 className="h-4 w-4" aria-hidden="true" />
             Generate Custom Itinerary
-          </Link>
+          </TrackedPlannerLink>
           {safeTripadvisorUrl ? (
             <a
               href={safeTripadvisorUrl}

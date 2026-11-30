@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TrackedPlannerLink } from "@/components/analytics/TrackedPlannerLink";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
@@ -29,12 +30,22 @@ export function Footer() {
             <ul className="flex flex-wrap gap-x-5 gap-y-1">
               {footerLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    className="inline-flex min-h-11 items-center hover:text-white"
-                    href={link.href}
-                  >
-                    {link.label}
-                  </Link>
+                  {link.href === "/#trip-planner" ? (
+                    <TrackedPlannerLink
+                      className="inline-flex min-h-11 items-center hover:text-white"
+                      href={link.href}
+                      clickLocation="footer"
+                    >
+                      {link.label}
+                    </TrackedPlannerLink>
+                  ) : (
+                    <Link
+                      className="inline-flex min-h-11 items-center hover:text-white"
+                      href={link.href}
+                    >
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

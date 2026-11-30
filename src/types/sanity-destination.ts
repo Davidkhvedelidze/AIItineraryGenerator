@@ -1,4 +1,4 @@
-import type { PortableTextBlock } from "next-sanity";
+import type { PortableTextBlock } from "@portabletext/types";
 import type { BlogPostListItem } from "@/types/sanity-blog";
 import type { SanityImage, TourListItem } from "@/types/sanity-tour";
 

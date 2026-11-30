@@ -14,7 +14,7 @@
  */
 import {existsSync} from 'node:fs'
 import process, {loadEnvFile} from 'node:process'
-import {createClient} from 'next-sanity'
+import {createClient} from '@sanity/client'
 
 for (const envFile of ['.env.local', '.env']) {
   if (existsSync(envFile)) {

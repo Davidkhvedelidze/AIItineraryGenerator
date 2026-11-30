@@ -160,7 +160,7 @@ export function TourBookingBox({ tour, compact = false }: TourBookingBoxProps) {
         title="Request direct booking"
         open={open}
         onClose={() => setOpen(false)}
-        width="min(100vw, 520px)"
+        size="min(100vw, 520px)"
         styles={{ body: { paddingBottom: 24 } }}
       >
         <TourBookingForm

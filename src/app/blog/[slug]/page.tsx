@@ -7,6 +7,9 @@ import { BlogCTA } from "@/components/blog/BlogCTA";
 import { BlogBookingLink } from "@/components/blog/BlogBookingLink";
 import { BlogPostBody } from "@/components/blog/BlogPostBody";
 import { BlogTableOfContents } from "@/components/blog/BlogTableOfContents";
+import { BlogMobileActions } from "@/components/blog/BlogMobileActions";
+import { BlogTourRecommendations } from "@/components/blog/BlogTourRecommendations";
+import { BlogTourSidebar } from "@/components/blog/BlogTourSidebar";
 import { ExploreDestinations } from "@/components/destinations/ExploreDestinations";
 import { RelatedPosts } from "@/components/blog/RelatedPosts";
 import { Footer } from "@/components/layout/Footer";
@@ -14,6 +17,7 @@ import { Header } from "@/components/layout/Header";
 import { FAQSection } from "@/components/seo/FAQSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getBlogPostBySlug, getBlogPostSlugs } from "@/lib/blog";
+import { getBlogTourRecommendations } from "@/lib/blog-tour-recommendations";
 import {
   formatBlogDate,
   getBlogHeadings,
@@ -23,10 +27,11 @@ import { getSanityImageUrl } from "@/lib/sanity/image";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/breadcrumbJsonLd";
 import { buildFAQJsonLd } from "@/lib/seo/faqJsonLd";
 import { getSiteUrl } from "@/lib/site";
+import { getAllTours } from "@/lib/tours";
 import styles from "@/components/blog/blog.module.css";
 
 interface BlogPostPageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
@@ -34,9 +39,8 @@ export async function generateStaticParams() {
   return slugs.map((post) => ({ slug: post.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: BlogPostPageProps): Promise<Metadata> {
+export async function generateMetadata(props: BlogPostPageProps): Promise<Metadata> {
+  const params = await props.params;
   const post = await getBlogPostBySlug(params.slug);
   if (!post) return { title: "Blog Post Not Found" };
   return {
@@ -46,9 +50,14 @@ export async function generateMetadata({
   };
 }
 
-export default async function BlogPostPage({ params }: BlogPostPageProps) {
-  const post = await getBlogPostBySlug(params.slug);
+export default async function BlogPostPage(props: BlogPostPageProps) {
+  const params = await props.params;
+  const [post, tours] = await Promise.all([
+    getBlogPostBySlug(params.slug),
+    getAllTours(),
+  ]);
   if (!post) notFound();
+  const recommendedTours = getBlogTourRecommendations(post, tours);
   const imageUrl = getSanityImageUrl(post.mainImage, {
     width: 1600,
     height: 800,
@@ -97,7 +106,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   return (
     <div className="flex min-h-dvh flex-col">
       <Header />
-      <main className={`flex-1 ${styles.journal}`}>
+      <main className={`flex-1 pb-24 md:pb-0 ${styles.journal}`}>
         <div className="container max-w-6xl pb-16 pt-8 sm:pb-20 sm:pt-10">
           <nav
             aria-label="Breadcrumb"
@@ -197,10 +206,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </div>
             </div>
             <div
-              className={`grid gap-10 lg:gap-16 ${headings.length > 1 ? "lg:grid-cols-[minmax(0,1fr)_250px]" : "mx-auto max-w-3xl"}`}
+              className={`grid gap-10 lg:gap-16 xl:relative xl:left-1/2 xl:w-[min(1500px,calc(100vw-3rem))] xl:-translate-x-1/2 xl:grid-cols-[280px_minmax(0,760px)_220px] xl:justify-start xl:gap-8 ${headings.length > 1 ? "lg:grid-cols-[minmax(0,1fr)_250px]" : "mx-auto max-w-3xl xl:mx-0 xl:max-w-none"}`}
             >
+              <BlogTourSidebar tours={recommendedTours} />
               <BlogTableOfContents headings={headings} />
-              <div className="min-w-0 space-y-12 lg:col-start-1 lg:row-start-1">
+              <div className="min-w-0 space-y-12 lg:col-start-1 lg:row-start-1 xl:col-start-2">
                 {body.length > 0 ? (
                   <BlogPostBody body={body} title={post.title} />
                 ) : null}
@@ -227,12 +237,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <div className="mt-16">
               <BlogCTA cta={post.cta} postTitle={post.title} postSlug={post.slug} />
             </div>
+            <BlogTourRecommendations tours={recommendedTours} />
           </article>
           <div className="mt-16 sm:mt-20">
             <RelatedPosts currentSlug={post.slug} />
           </div>
         </div>
       </main>
+      <BlogMobileActions postTitle={post.title} postSlug={post.slug} />
       <Footer />
     </div>
   );

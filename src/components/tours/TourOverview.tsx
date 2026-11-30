@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { PortableText } from "@portabletext/react";
-import type { PortableTextBlock } from "next-sanity";
+import type { PortableTextBlock } from "@portabletext/types";
 import type { SanityImage } from "@/types/sanity-tour";
 import { getSanityImageUrl } from "@/lib/sanity/image";
 import { normalizeExternalUrl } from "@/lib/utils";

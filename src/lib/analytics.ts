@@ -5,6 +5,7 @@ export type AnalyticsEventName =
   | "planner_start"
   | "planner_step_view"
   | "planner_validation_error"
+  | "planner_cta_click"
   | "itinerary_start"
   | "itinerary_generate_success"
   | "itinerary_generate_error"
@@ -12,6 +13,8 @@ export type AnalyticsEventName =
   | "whatsapp_click"
   | "tour_click"
   | "booking_email_click"
+  | "booking_request_start"
+  | "booking_request_error"
   | "itinerary_pdf_download_click"
   | "generate_lead"
   | "tour_booking_error";

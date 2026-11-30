@@ -1,4 +1,5 @@
 import { WhatsAppLink } from "@/components/analytics/WhatsAppLink";
+import { TrackedPlannerLink } from "@/components/analytics/TrackedPlannerLink";
 import Link from "next/link";
 import { ArrowRight, MessageCircle, ShieldCheck } from "lucide-react";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
@@ -31,13 +32,14 @@ export function CTASection() {
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-              <a
+              <TrackedPlannerLink
                 href="/#trip-planner"
+                clickLocation="home_cta"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-bold text-background shadow-sm transition hover:-translate-y-0.5 hover:bg-foreground/90"
               >
                 Generate Custom Itinerary
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              </TrackedPlannerLink>
               <Link
                 href="/tours"
                 className="inline-flex min-h-12 items-center justify-center rounded-full border border-black/20 bg-white/20 px-6 py-3 text-sm font-semibold text-stone-950 transition hover:bg-white/35"

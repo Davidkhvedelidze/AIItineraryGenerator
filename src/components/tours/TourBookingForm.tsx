@@ -57,6 +57,13 @@ export function TourBookingForm({
     }
 
     setIsSubmitting(true);
+    trackEvent("booking_request_start", {
+      lead_type: "tour_booking",
+      tour_slug: tourSlug,
+      has_email: Boolean(email),
+      has_whatsapp: Boolean(whatsapp),
+      has_travel_date: Boolean(travelDate),
+    });
 
     try {
       const response = await fetch("/api/tour-booking-request", {
@@ -87,6 +94,11 @@ export function TourBookingForm({
           tour_slug: tourSlug,
           http_status: response.status,
         });
+        trackEvent("booking_request_error", {
+          lead_type: "tour_booking",
+          tour_slug: tourSlug,
+          http_status: response.status,
+        });
         return;
       }
 
@@ -96,6 +108,7 @@ export function TourBookingForm({
       trackEvent("generate_lead", {
         lead_type: "tour_booking",
         tour_slug: tourSlug,
+        has_email: Boolean(email),
         has_whatsapp: Boolean(whatsapp),
       });
       onSuccess?.();
@@ -105,6 +118,11 @@ export function TourBookingForm({
         "Unable to send request. Check your connection and try again.",
       );
       trackEvent("tour_booking_error", { tour_slug: tourSlug, http_status: 0 });
+      trackEvent("booking_request_error", {
+        lead_type: "tour_booking",
+        tour_slug: tourSlug,
+        http_status: 0,
+      });
     } finally {
       setIsSubmitting(false);
     }

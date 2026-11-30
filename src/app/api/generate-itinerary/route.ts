@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
+import { RequestBodyTooLargeError, readJsonBody } from "@/lib/api/readJsonBody";
 import {
   AiNotConfiguredError,
   buildErrorResponseBody,
@@ -39,7 +40,14 @@ const globalDailyLimit = {
 };
 
 function getRateLimitKey(request: Request, email: string): string {
-  return `${getClientIp(request)}:${email.toLowerCase()}`;
+  return `${getClientIp(request)}:${email.trim().toLowerCase() || "anonymous"}`;
+}
+
+function hasContactDetails(formData: {
+  email: string;
+  mobileNumber?: string;
+}): boolean {
+  return Boolean(formData.email.trim() || formData.mobileNumber?.trim());
 }
 
 type RateLimitOutcome = { allowed: boolean; retryAfterSeconds: number };
@@ -77,9 +85,11 @@ export async function POST(request: Request) {
   let body: unknown;
 
   try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json(buildErrorResponseBodyForCode("INVALID_REQUEST"), { status: 400 });
+    body = await readJsonBody(request);
+  } catch (error) {
+    return NextResponse.json(buildErrorResponseBodyForCode("INVALID_REQUEST"), {
+      status: error instanceof RequestBodyTooLargeError ? 413 : 400,
+    });
   }
 
   const validatedForm = tripFormSchema.safeParse(body);
@@ -123,12 +133,15 @@ export async function POST(request: Request) {
     // Awaited rather than fire-and-forget: serverless functions may freeze once the response is sent.
     const shortId = pendingRequest?.shortId;
     const shareUrl = shortId ? `${getSiteUrl()}/itinerary/${shortId}` : null;
-    const [emailSent] = await Promise.all([
-      trySendItineraryEmail({ to: formData.email, itinerary, shareUrl }),
-      trySendLeadNotification(
+    const emailSent = formData.email
+      ? await trySendItineraryEmail({ to: formData.email, itinerary, shareUrl })
+      : false;
+
+    if (hasContactDetails(formData)) {
+      await trySendLeadNotification(
         plannerLead(formData, { tripTitle: itinerary.tripTitle, itineraryUrl: shareUrl }),
-      ),
-    ]);
+      );
+    }
 
     return NextResponse.json(
       { success: true, data: itinerary, shareId: pendingRequest?.shortId ?? null, emailSent },
@@ -139,15 +152,20 @@ export async function POST(request: Request) {
 
     const { status } = classifyError(error);
     const errorBody = buildErrorResponseBody(error);
-    await Promise.all([
+    const updates: Promise<unknown>[] = [
       tryUpdateRequest(itineraryRequestId, {
         status: "error",
         itinerary_result: null,
         error_message: errorBody.message,
       }),
-      // The traveler left their contact even though generation failed: still a lead.
-      trySendLeadNotification(plannerLead(formData, { generationFailed: true })),
-    ]);
+    ];
+    // A failed anonymous preview is not a lead and should not notify the team.
+    if (hasContactDetails(formData)) {
+      updates.push(
+        trySendLeadNotification(plannerLead(formData, { generationFailed: true })),
+      );
+    }
+    await Promise.all(updates);
 
     return NextResponse.json(errorBody, { status });
   }

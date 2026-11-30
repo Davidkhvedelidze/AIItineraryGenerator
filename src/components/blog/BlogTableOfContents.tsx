@@ -15,7 +15,7 @@ export function BlogTableOfContents({ headings }: BlogTableOfContentsProps) {
   ));
 
   return (
-    <aside className="min-w-0 lg:col-start-2 lg:row-start-1">
+    <aside className="min-w-0 lg:col-start-2 lg:row-start-1 xl:col-start-3">
       <details className={`rounded-2xl border p-5 lg:hidden ${styles.border}`}>
         <summary className={`cursor-pointer font-semibold ${styles.accent}`}>
           In this guide

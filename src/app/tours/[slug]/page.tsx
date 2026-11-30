@@ -28,7 +28,7 @@ import { getAllTours, getTourBySlug, getTourSlugs } from "@/lib/tours";
 import type { Tour, TourPricingTier, TourReview } from "@/types/sanity-tour";
 
 type TourPageProps = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
 function getVisibleItems(items?: string[]) {
@@ -345,12 +345,11 @@ export async function generateStaticParams() {
   return slugs.map((tour) => ({ slug: tour.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: TourPageProps): Promise<Metadata> {
+export async function generateMetadata(props: TourPageProps): Promise<Metadata> {
+  const params = await props.params;
   const tour = await getTourBySlug(params.slug);
 
-  if (!tour) return { title: "Tour Not Found" };
+  if (!tour) notFound();
 
   const title = tour.metaTitle || `${tour.title} - TripMate Georgia`;
   const description = tour.metaDescription || tour.excerpt;
@@ -389,7 +388,8 @@ export async function generateMetadata({
   };
 }
 
-export default async function TourDetailPage({ params }: TourPageProps) {
+export default async function TourDetailPage(props: TourPageProps) {
+  const params = await props.params;
   const tour = await getTourBySlug(params.slug);
   if (!tour) notFound();
 

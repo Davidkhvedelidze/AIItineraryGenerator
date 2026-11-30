@@ -1,6 +1,7 @@
 "use client";
 
 import { WhatsAppLink } from "@/components/analytics/WhatsAppLink";
+import { TrackedPlannerLink } from "@/components/analytics/TrackedPlannerLink";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -39,12 +40,16 @@ const whatsappUrl = buildWhatsAppUrl();
 export function Header() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const [menuPathname, setMenuPathname] = useState(pathname);
 
-  // Close the mobile menu on navigation and Escape; lock page scroll while it's open.
-  useEffect(() => {
+  // Close the mobile menu on navigation (state adjusted during render, not in an effect,
+  // to avoid an extra render pass: https://react.dev/learn/you-might-not-need-an-effect).
+  if (menuPathname !== pathname) {
+    setMenuPathname(pathname);
     setIsOpen(false);
-  }, [pathname]);
+  }
 
+  // Close on Escape; lock page scroll while it's open.
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -115,17 +120,19 @@ export function Header() {
                 </Link>
               );
             })}
-            <Link
+            <TrackedPlannerLink
               href={plannerHref}
+              clickLocation="header"
               className="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-primary-soft lg:hidden"
             >
               Build itinerary
-            </Link>
+            </TrackedPlannerLink>
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link
+            <TrackedPlannerLink
               href={plannerHref}
+              clickLocation="header"
               className={cn(
                 buttonVariants({ size: "sm" }),
                 "hidden gap-2 rounded-full bg-foreground px-4 text-background shadow-sm transition-all hover:-translate-y-0.5 hover:bg-foreground/90 lg:inline-flex",
@@ -133,7 +140,7 @@ export function Header() {
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               Build itinerary
-            </Link>
+            </TrackedPlannerLink>
             <WhatsAppLink
               clickLocation="header"
               href={whatsappUrl}
@@ -189,14 +196,15 @@ export function Header() {
                 </Link>
               );
             })}
-            <Link
+            <TrackedPlannerLink
               href={plannerHref}
+              clickLocation="header"
               onClick={() => setIsOpen(false)}
               className="mt-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-foreground px-4 py-3 text-sm font-semibold text-background"
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               Build itinerary
-            </Link>
+            </TrackedPlannerLink>
           </nav>
         </div>
       ) : null}

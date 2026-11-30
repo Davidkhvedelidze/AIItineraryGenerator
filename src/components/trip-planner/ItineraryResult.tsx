@@ -188,7 +188,7 @@ function ResultSuccessHeader({
   formData: TripFormData;
   regions: string[];
   actions: ActionHandlers;
-  headingRef: RefObject<HTMLHeadingElement>;
+  headingRef: RefObject<HTMLHeadingElement | null>;
 }) {
   return (
     <section className="overflow-hidden rounded-2xl border border-yellow-200 bg-primary text-stone-950 shadow-xl shadow-yellow-900/10">

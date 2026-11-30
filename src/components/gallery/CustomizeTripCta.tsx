@@ -1,11 +1,12 @@
-import Link from "next/link";
+import { TrackedPlannerLink } from "@/components/analytics/TrackedPlannerLink";
 import { ArrowRight, Sparkles } from "lucide-react";
 
 export function CustomizeTripCta({ className = "" }: { className?: string }) {
   return (
     <div className={`container ${className}`}>
-      <Link
+      <TrackedPlannerLink
         href="/#trip-planner"
+        clickLocation="itinerary_gallery"
         className="group mx-auto flex max-w-3xl flex-col items-center gap-4 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-white p-6 text-center shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg sm:flex-row sm:justify-between sm:text-left"
       >
         <div className="flex items-center gap-4">
@@ -26,7 +27,7 @@ export function CustomizeTripCta({ className = "" }: { className?: string }) {
           Customize this trip
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
         </span>
-      </Link>
+      </TrackedPlannerLink>
     </div>
   );
 }

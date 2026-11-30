@@ -1,4 +1,5 @@
 import { WhatsAppLink } from "@/components/analytics/WhatsAppLink";
+import { TrackedPlannerLink } from "@/components/analytics/TrackedPlannerLink";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
@@ -36,12 +37,13 @@ export default async function ToursPage() {
               families from the Gulf and GCC as well as independent visitors.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link
+              <TrackedPlannerLink
                 href="/#trip-planner"
+                clickLocation="tours_page"
                 className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition hover:bg-primary-hover"
               >
                 Build a custom itinerary
-              </Link>
+              </TrackedPlannerLink>
               <WhatsAppLink clickLocation="tours_page"
                 href={buildWhatsAppUrl("Hello, I would like help choosing a private Georgia tour.")}
                 target="_blank"

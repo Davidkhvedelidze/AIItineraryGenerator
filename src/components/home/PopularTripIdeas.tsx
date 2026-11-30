@@ -4,6 +4,7 @@ import { ArrowRight, Compass, MapPin } from "lucide-react";
 import { popularTripIdeas } from "@/constants/popular-trip-ideas";
 import { cn } from "@/lib/utils";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { TrackedPlannerLink } from "@/components/analytics/TrackedPlannerLink";
 
 const defaultImage = {
   src: "https://pohcdn.com/sites/default/files/styles/node__blog_post__bp_banner/public/hero_banner/Tbilisi-old-town-2.jpg",
@@ -158,14 +159,15 @@ export function PopularTripIdeas() {
                     >
                       View idea
                     </Link>
-                    <Link
+                    <TrackedPlannerLink
                       href="/#trip-planner"
+                      clickLocation="trip_idea"
                       className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:bg-primary-hover"
                       aria-label={`Plan a similar trip to ${idea.title}`}
                     >
                       Plan similar trip
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
+                    </TrackedPlannerLink>
                   </div>
                 </div>
               </article>
