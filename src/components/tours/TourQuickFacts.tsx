@@ -41,7 +41,7 @@ export function TourQuickFacts({ tour }: TourQuickFactsProps) {
       label: "Ends",
       value: tour.endingLocation,
       icon: Route,
-      tone: "bg-amber-50",
+      tone: "bg-trust-soft",
     },
     { label: "Tour type", value: tour.tourType, icon: CarFront },
     { label: "Group type", value: tour.groupType, icon: ShieldCheck },
@@ -56,7 +56,7 @@ export function TourQuickFacts({ tour }: TourQuickFactsProps) {
       label: "Pickup",
       value: pickupValue,
       icon: PlaneLanding,
-      tone: "bg-amber-50",
+      tone: "bg-trust-soft",
     },
   ].filter((fact) => fact.value);
 
@@ -74,7 +74,7 @@ export function TourQuickFacts({ tour }: TourQuickFactsProps) {
             <div
               className={`inline-flex rounded-xl p-2 ${fact.tone || "bg-secondary"}`}
             >
-              <Icon className="h-5 w-5 text-amber-700" aria-hidden="true" />
+              <Icon className="h-5 w-5 text-trust" aria-hidden="true" />
             </div>
             <p className=" text-xs mr-1 font-semibold uppercase tracking-wide text-muted-foreground">
               {fact.label} :

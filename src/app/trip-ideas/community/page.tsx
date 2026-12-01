@@ -23,7 +23,7 @@ export default async function CommunityGalleryPage() {
       <main className="flex-1">
         <div className="container py-10">
           <div className="mx-auto max-w-3xl space-y-3 text-center">
-            <p className="text-sm font-semibold uppercase tracking-wide text-amber-700">
+            <p className="text-sm font-semibold uppercase tracking-wide text-trust">
               Community trip ideas
             </p>
             <h1 className="font-serif text-4xl font-semibold tracking-tight text-foreground">

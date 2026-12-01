@@ -35,7 +35,7 @@ export function ItineraryHero({
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
       <div className="container relative flex min-h-[420px] flex-col justify-end gap-5 py-10 sm:min-h-[480px] sm:py-12 lg:min-h-[560px] lg:py-16">
-        <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/25 bg-white/12 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-amber-100 backdrop-blur">
+        <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/25 bg-white/12 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-primary-soft backdrop-blur">
           <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
           {badgeLabel}
         </span>
@@ -45,7 +45,7 @@ export function ItineraryHero({
         </h1>
 
         {result.tripTitle?.trim() ? (
-          <p className="max-w-xl font-serif text-lg italic leading-[1.3] text-amber-100 sm:text-xl">
+          <p className="max-w-xl font-serif text-lg italic leading-[1.3] text-primary-soft sm:text-xl">
             {result.tripTitle.trim()}
           </p>
         ) : null}

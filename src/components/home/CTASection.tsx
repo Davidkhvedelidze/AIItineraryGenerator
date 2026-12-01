@@ -11,12 +11,12 @@ export function CTASection() {
   return (
     <section className="py-12 md:py-16">
       <div className="container">
-        <ScrollReveal className="overflow-hidden rounded-2xl text-stone-950 shadow-xl shadow-yellow-900/10">
+        <ScrollReveal className="overflow-hidden rounded-2xl text-primary-foreground shadow-xl shadow-foreground/10">
           <div className="grid gap-8 bg-primary p-6 md:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-black/20 bg-white/25 px-3 py-1 text-sm font-semibold text-stone-950">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-sm font-semibold text-primary-foreground">
                 <ShieldCheck
-                  className="h-4 w-4 text-stone-950"
+                  className="h-4 w-4 text-primary-soft"
                   aria-hidden="true"
                 />
                 Local support after the itinerary
@@ -24,7 +24,7 @@ export function CTASection() {
               <h2 className="mt-4 max-w-3xl font-serif text-4xl font-semibold leading-tight tracking-normal sm:text-5xl">
                 Plan the route now. Make it real with a private Georgia team.
               </h2>
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-stone-950 sm:text-base">
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-primary-foreground/85 sm:text-base">
                 Generate a custom itinerary, browse private tours, or message a
                 local expert for help with pickup, route details, timing, and
                 travel pace.
@@ -42,7 +42,7 @@ export function CTASection() {
               </TrackedPlannerLink>
               <Link
                 href="/tours"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-black/20 bg-white/20 px-6 py-3 text-sm font-semibold text-stone-950 transition hover:bg-white/35"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-white/20"
               >
                 Browse Tours
               </Link>
@@ -50,7 +50,7 @@ export function CTASection() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-black/20 bg-white/20 px-6 py-3 text-sm font-semibold text-stone-950 transition hover:bg-white/35"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-white/20"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 Local Help

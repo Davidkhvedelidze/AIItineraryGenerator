@@ -55,14 +55,14 @@ export function buildPrintableItineraryHtml(result: ItineraryResult): string {
           @page { margin: 18mm; }
           * { box-sizing: border-box; }
           body {
-            color: #2a1607;
+            color: #1f4d3a;
             font-family: Arial, Helvetica, sans-serif;
             line-height: 1.5;
             margin: 0;
           }
-          h1 { color: #D99A00; font-size: 28px; margin: 0 0 10px; }
-          h2 { color: #F5B700; font-size: 18px; margin: 0 0 4px; }
-          h3 { color: #2a1607; font-size: 15px; margin: 22px 0 8px; }
+          h1 { color: #16372b; font-size: 28px; margin: 0 0 10px; }
+          h2 { color: #8a6508; font-size: 18px; margin: 0 0 4px; }
+          h3 { color: #315c73; font-size: 15px; margin: 22px 0 8px; }
           p { margin: 0 0 10px; }
           ul { margin: 8px 0 0 18px; padding: 0; }
           li { margin: 4px 0; }

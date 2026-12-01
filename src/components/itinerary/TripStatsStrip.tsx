@@ -19,7 +19,7 @@ function StatItem({
 }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-amber-800">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-trust">
         <Icon className="h-5 w-5" aria-hidden="true" />
       </span>
       <div>

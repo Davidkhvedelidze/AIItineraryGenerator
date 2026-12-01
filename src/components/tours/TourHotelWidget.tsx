@@ -58,7 +58,7 @@ export function TourHotelWidget() {
       className={`scroll-mt-24 space-y-5 ${hasWidget ? "" : "hidden"}`}
     >
       <div>
-        <p className="text-sm font-semibold uppercase tracking-wide text-amber-700">
+        <p className="text-sm font-semibold uppercase tracking-wide text-trust">
           Where to stay
         </p>
         <h2 className="mt-1 text-2xl font-semibold tracking-tight">

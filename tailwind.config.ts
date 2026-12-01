@@ -21,6 +21,11 @@ const config: Config = {
         "primary-hover": "hsl(var(--primary-hover))",
         "primary-soft": "hsl(var(--primary-soft))",
         "secondary-gold": "hsl(var(--secondary-gold))",
+        brand: "hsl(var(--brand))",
+        "brand-strong": "hsl(var(--brand-strong))",
+        trust: "hsl(var(--trust))",
+        "trust-soft": "hsl(var(--trust-soft))",
+        sand: "hsl(var(--sand))",
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))"

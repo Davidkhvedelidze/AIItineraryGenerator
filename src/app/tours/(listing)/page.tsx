@@ -24,7 +24,7 @@ export default async function ToursPage() {
       <main className="container flex-1 py-8">
         <div className="mx-auto max-w-6xl space-y-10">
           <header className="max-w-4xl space-y-4">
-            <p className="text-sm font-semibold uppercase tracking-wide text-amber-700">
+            <p className="text-sm font-semibold uppercase tracking-wide text-trust">
               Private tours
             </p>
             <h1 className="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">

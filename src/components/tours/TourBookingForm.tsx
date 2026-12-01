@@ -133,11 +133,11 @@ export function TourBookingForm({
       theme={{
         token: {
           borderRadius: 16,
-          colorPrimary: "#F5B700",
-          colorPrimaryHover: "#D99A00",
-          colorSuccess: "#6cc98e",
-          colorInfo: "#D99A00",
-          colorBorder: "#d8cdbb",
+          colorPrimary: "#e0ad24",
+          colorPrimaryHover: "#d49a16",
+          colorSuccess: "#1f4d3a",
+          colorInfo: "#315c73",
+          colorBorder: "#d7dccf",
           controlHeightLG: 46,
           fontFamily: "inherit",
         },

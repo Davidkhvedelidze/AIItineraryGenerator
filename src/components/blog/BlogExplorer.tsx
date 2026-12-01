@@ -42,7 +42,7 @@ export function BlogExplorer({ items }: BlogExplorerProps) {
         <div>
           <h2
             id="travel-guides-heading"
-            className="font-serif text-3xl font-medium sm:text-4xl"
+            className="text-2xl font-bold uppercase tracking-wide sm:text-3xl"
           >
             Explore the guides
           </h2>
@@ -126,9 +126,9 @@ export function BlogExplorer({ items }: BlogExplorerProps) {
       </div>
       <div id="blog-results">
         {visibleItems.length ? (
-          <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div className={styles.tileGrid}>
             {visibleItems.map((item) => (
-              <div key={item.id} className="min-w-0">
+              <div key={item.id} className="grid min-w-0">
                 {item.card}
               </div>
             ))}

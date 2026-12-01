@@ -7,10 +7,10 @@ export function CustomizeTripCta({ className = "" }: { className?: string }) {
       <TrackedPlannerLink
         href="/#trip-planner"
         clickLocation="itinerary_gallery"
-        className="group mx-auto flex max-w-3xl flex-col items-center gap-4 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-white p-6 text-center shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg sm:flex-row sm:justify-between sm:text-left"
+        className="group mx-auto flex max-w-3xl flex-col items-center gap-4 rounded-2xl border border-trust/20 bg-gradient-to-br from-trust-soft via-white to-white p-6 text-center shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg sm:flex-row sm:justify-between sm:text-left"
       >
         <div className="flex items-center gap-4">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700 ring-4 ring-amber-50">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-trust-soft text-trust ring-4 ring-trust-soft">
             <Sparkles className="h-6 w-6" aria-hidden="true" />
           </span>
           <div>
@@ -23,7 +23,7 @@ export function CustomizeTripCta({ className = "" }: { className?: string }) {
           </div>
         </div>
 
-        <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-amber-600 px-5 py-2.5 text-sm font-semibold text-white transition group-hover:bg-amber-700">
+        <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition group-hover:bg-primary-hover">
           Customize this trip
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
         </span>

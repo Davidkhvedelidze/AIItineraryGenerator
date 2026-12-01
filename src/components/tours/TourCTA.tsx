@@ -12,9 +12,9 @@ export function TourCTA({ tripadvisorUrl, directBookingEnabled = true }: TourCTA
 
   return (
     <section className="overflow-hidden rounded-3xl border bg-card shadow-sm">
-      <div className="grid gap-6 bg-yellow-50 p-5 md:p-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+      <div className="grid gap-6 bg-primary-soft p-5 md:p-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-amber-700">
+          <p className="text-sm font-semibold uppercase tracking-wide text-trust">
             Private customization
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight">

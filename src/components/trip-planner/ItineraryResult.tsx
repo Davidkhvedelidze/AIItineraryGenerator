@@ -117,7 +117,7 @@ function ResultActionBar({
         type="button"
         variant="outline"
         onClick={onEmail}
-        className="h-11 rounded-full border-black/20 bg-white/25 px-5 text-stone-950 hover:bg-white/40 hover:text-stone-950"
+        className="h-11 rounded-full border-white/30 bg-white/10 px-5 text-primary-foreground hover:bg-white/20 hover:text-primary-foreground"
       >
         <Mail className="mr-2 h-4 w-4" aria-hidden="true" />
         Email request
@@ -126,7 +126,7 @@ function ResultActionBar({
         type="button"
         variant="ghost"
         onClick={onReset}
-        className="h-11 rounded-full px-5 text-stone-950/85 hover:bg-white/25 hover:text-stone-950"
+        className="h-11 rounded-full px-5 text-primary-foreground/85 hover:bg-white/10 hover:text-primary-foreground"
       >
         <RefreshCcw className="mr-2 h-4 w-4" aria-hidden="true" />
         Create another trip
@@ -161,13 +161,13 @@ function TripSnapshotCards({
         return (
           <div
             key={item.label}
-            className="rounded-2xl border border-black/10 bg-white/35 p-4 backdrop-blur"
+            className="rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur"
           >
-            <Icon className="h-5 w-5 text-amber-200" aria-hidden="true" />
-            <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-amber-800">
+            <Icon className="h-5 w-5 text-primary-soft" aria-hidden="true" />
+            <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-primary-soft">
               {item.label}
             </p>
-            <p className="mt-1 text-sm font-semibold leading-5 text-stone-950">{item.value}</p>
+            <p className="mt-1 text-sm font-semibold leading-5 text-primary-foreground">{item.value}</p>
           </div>
         );
       })}
@@ -191,12 +191,12 @@ function ResultSuccessHeader({
   headingRef: RefObject<HTMLHeadingElement | null>;
 }) {
   return (
-    <section className="overflow-hidden rounded-2xl border border-yellow-200 bg-primary text-stone-950 shadow-xl shadow-yellow-900/10">
+    <section className="overflow-hidden rounded-2xl border border-primary-hover/40 bg-primary text-primary-foreground shadow-xl shadow-foreground/10">
       <div className="p-5 md:p-6">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/25 px-3 py-1 text-sm font-semibold text-stone-950">
-              <CheckCircle2 className="h-4 w-4 text-amber-800" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-sm font-semibold text-primary-foreground">
+              <CheckCircle2 className="h-4 w-4 text-primary-soft" aria-hidden="true" />
               Generated successfully
             </div>
             <h2
@@ -206,13 +206,13 @@ function ResultSuccessHeader({
             >
               Your custom Georgia itinerary is ready
             </h2>
-            <p className="mt-3 text-sm leading-6 text-amber-50 sm:text-base">
+            <p className="mt-3 text-sm leading-6 text-primary-soft sm:text-base">
               Review your generated route, adjust the plan with local help,
               or send it to TripMate Georgia to organize it as a private tour.
             </p>
-            {title ? <p className="mt-4 text-lg font-semibold text-stone-950">{title}</p> : null}
+            {title ? <p className="mt-4 text-lg font-semibold text-primary-foreground">{title}</p> : null}
             {overview ? (
-              <p className="mt-2 max-w-3xl text-sm leading-6 text-stone-950/85">
+              <p className="mt-2 max-w-3xl text-sm leading-6 text-primary-foreground/85">
                 {overview}
               </p>
             ) : null}
@@ -277,7 +277,7 @@ function OverviewCard({
 
   return (
     <section id="result-overview" className="scroll-mt-28 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm md:p-6">
-      <p className="text-sm font-semibold uppercase tracking-wide text-amber-700">Overview</p>
+      <p className="text-sm font-semibold uppercase tracking-wide text-trust">Overview</p>
       <h3 className="mt-2 text-2xl font-semibold tracking-tight">
         {title || "Your Georgia route"}
       </h3>
@@ -323,7 +323,7 @@ function DetailBlock({
   return (
     <div className="rounded-2xl border bg-white p-4">
       <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-        <Icon className="h-4 w-4 text-amber-700" aria-hidden="true" />
+        <Icon className="h-4 w-4 text-trust" aria-hidden="true" />
         {label}
       </div>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">{value}</p>
@@ -339,14 +339,14 @@ function GeneratedDayCard({ day }: { day: ItineraryDay }) {
     <article className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm md:p-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-amber-700">
+          <p className="text-sm font-semibold uppercase tracking-wide text-trust">
             Day {day.day}
           </p>
           {title ? <h4 className="mt-1 text-xl font-semibold tracking-tight">{title}</h4> : null}
         </div>
         {region ? (
           <span className="inline-flex w-fit items-center gap-1 rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
-            <MapPin className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
+            <MapPin className="h-3.5 w-3.5 text-trust" aria-hidden="true" />
             {region}
           </span>
         ) : null}
@@ -360,9 +360,9 @@ function GeneratedDayCard({ day }: { day: ItineraryDay }) {
 
       <div className="mt-3 grid gap-3 md:grid-cols-2">
         {cleanText(day.foodSuggestion) ? (
-          <div className="rounded-2xl border bg-amber-50/70 p-4">
+          <div className="rounded-2xl border bg-trust-soft/70 p-4">
             <div className="flex items-center gap-2 text-sm font-semibold text-stone-950">
-              <Utensils className="h-4 w-4 text-amber-700" aria-hidden="true" />
+              <Utensils className="h-4 w-4 text-trust" aria-hidden="true" />
               Food suggestion
             </div>
             <p className="mt-2 text-sm leading-6 text-stone-950/75">
@@ -371,9 +371,9 @@ function GeneratedDayCard({ day }: { day: ItineraryDay }) {
           </div>
         ) : null}
         {cleanText(day.travelTip) ? (
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
+          <div className="rounded-2xl border border-trust/20 bg-trust-soft p-4">
             <div className="flex items-center gap-2 text-sm font-semibold text-stone-950">
-              <Lightbulb className="h-4 w-4 text-amber-700" aria-hidden="true" />
+              <Lightbulb className="h-4 w-4 text-trust" aria-hidden="true" />
               Travel tip
             </div>
             <p className="mt-2 text-sm leading-6 text-stone-950/75">{day.travelTip}</p>
@@ -388,7 +388,7 @@ function DayPlanSection({ days }: { days: ItineraryDay[] }) {
   return (
     <section id="daily-plan" className="scroll-mt-28 space-y-4">
       <div>
-        <p className="text-sm font-semibold uppercase tracking-wide text-amber-700">
+        <p className="text-sm font-semibold uppercase tracking-wide text-trust">
           Daily plan
         </p>
         <h3 className="mt-2 text-2xl font-semibold tracking-tight">
@@ -429,7 +429,7 @@ function SummaryList({
       <ul className="mt-2 space-y-2">
         {visibleItems.map((item) => (
           <li key={item} className="flex gap-2 text-sm leading-6 text-muted-foreground">
-            <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+            <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-trust" aria-hidden="true" />
             <span>{item}</span>
           </li>
         ))}
@@ -446,12 +446,12 @@ function ResultSummarySidebar({ result }: { result: ItineraryResultType }) {
   return (
     <aside className="space-y-4 lg:sticky lg:top-24">
       <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-        <p className="text-sm font-semibold uppercase tracking-wide text-amber-700">
+        <p className="text-sm font-semibold uppercase tracking-wide text-trust">
           Quick summary
         </p>
         {estimatedBudget ? (
           <div className="mt-4 rounded-2xl bg-primary-soft p-4 ring-1 ring-primary/20">
-            <p className="text-xs font-semibold uppercase tracking-wide text-amber-800">
+            <p className="text-xs font-semibold uppercase tracking-wide text-trust">
               Estimated budget
             </p>
             <p className="mt-1 text-lg font-semibold text-foreground">
@@ -494,23 +494,23 @@ function BookingNextStepCard({
   return (
     <section
       id="booking"
-      className="scroll-mt-28 overflow-hidden rounded-2xl border border-yellow-200 bg-primary text-stone-950 shadow-xl shadow-yellow-900/10"
+      className="scroll-mt-28 overflow-hidden rounded-2xl border border-primary-hover/40 bg-primary text-primary-foreground shadow-xl shadow-foreground/10"
     >
       <div className="p-5 md:p-6">
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-amber-800">
+            <p className="text-sm font-semibold uppercase tracking-wide text-primary-soft">
               Booking support
             </p>
             <h3 className="mt-2 text-2xl font-semibold tracking-tight">
               Next step: turn this plan into a real private trip
             </h3>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-stone-950">
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-primary-foreground/85">
               TripMate Georgia can help with transport, pickup, timing, route
               details, family needs, and local recommendations.
             </p>
             {bookingSuggestion ? (
-              <div className="mt-4 rounded-2xl border border-black/10 bg-white/30 p-4 text-sm leading-6 text-stone-950">
+              <div className="mt-4 rounded-2xl border border-white/20 bg-white/10 p-4 text-sm leading-6 text-primary-foreground">
                 {bookingSuggestion}
               </div>
             ) : null}
@@ -529,7 +529,7 @@ function BookingNextStepCard({
               type="button"
               variant="outline"
               onClick={actions.onEmail}
-              className="h-11 rounded-full border-black/20 bg-white/25 px-5 text-stone-950 hover:bg-white/40 hover:text-stone-950"
+              className="h-11 rounded-full border-white/30 bg-white/10 px-5 text-primary-foreground hover:bg-white/20 hover:text-primary-foreground"
             >
               <Mail className="mr-2 h-4 w-4" aria-hidden="true" />
               Email request
@@ -538,7 +538,7 @@ function BookingNextStepCard({
               type="button"
               variant="outline"
               onClick={actions.onDownload}
-              className="h-11 rounded-full border-black/20 bg-white/25 px-5 text-stone-950 hover:bg-white/40 hover:text-stone-950"
+              className="h-11 rounded-full border-white/30 bg-white/10 px-5 text-primary-foreground hover:bg-white/20 hover:text-primary-foreground"
             >
               <Download className="mr-2 h-4 w-4" aria-hidden="true" />
               Download / Print PDF

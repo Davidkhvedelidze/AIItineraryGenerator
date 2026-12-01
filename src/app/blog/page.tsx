@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BlogCard } from "@/components/blog/BlogCard";
 import { BlogCTA } from "@/components/blog/BlogCTA";
 import { BlogExplorer } from "@/components/blog/BlogExplorer";
+import { BlogMosaic, BlogTile } from "@/components/blog/BlogMosaic";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { getAllBlogPosts } from "@/lib/blog";
@@ -17,31 +17,32 @@ export const metadata: Metadata = {
 
 export default async function BlogPage() {
   const posts = await getAllBlogPosts();
-  const featuredPost = posts[0];
   return (
     <div className="flex min-h-dvh flex-col">
       <Header />
       <main className={`flex-1 ${styles.journal}`}>
         <div className="container max-w-6xl pb-16 pt-10 sm:pb-20 sm:pt-14">
-          <header className="mb-9 max-w-3xl sm:mb-12">
+          <header className="mb-8 flex flex-col gap-4 sm:mb-10 md:flex-row md:items-end md:justify-between md:gap-10">
+            <div>
+              <p
+                className={`mb-3 font-serif text-base italic ${styles.accent}`}
+              >
+                The TripMate journal
+              </p>
+              <h1 className="text-4xl font-bold uppercase leading-[1.05] tracking-wide sm:text-5xl">
+                Georgia Travel Blog
+              </h1>
+            </div>
             <p
-              className={`mb-4 text-xs font-semibold uppercase tracking-[.18em] ${styles.accent}`}
-            >
-              The TripMate journal
-            </p>
-            <h1 className="font-serif text-[2.75rem] font-medium leading-[1.1] tracking-tight sm:text-6xl">
-              Georgia Travel Blog
-            </h1>
-            <p
-              className={`mt-5 max-w-xl text-base leading-7 sm:text-lg ${styles.muted}`}
+              className={`max-w-sm text-base leading-7 md:text-right ${styles.muted}`}
             >
               Local stories, thoughtful routes, and practical advice for a trip
               that feels like you.
             </p>
           </header>
-          {featuredPost ? (
+          {posts.length ? (
             <>
-              <BlogCard post={featuredPost} featured headingLevel="h2" />
+              <BlogMosaic posts={posts.slice(0, 7)} />
               <div className="mt-14 sm:mt-20">
                 <BlogExplorer
                   items={posts.map((post) => ({
@@ -56,7 +57,7 @@ export default async function BlogPage() {
                       .filter(Boolean)
                       .join(" ")
                       .toLocaleLowerCase(),
-                    card: <BlogCard post={post} />,
+                    card: <BlogTile post={post} />,
                   }))}
                 />
               </div>

@@ -115,14 +115,14 @@ export function RouteSignature({
       <path
         d={GEORGIA_SILHOUETTE}
         fill={dark ? "rgba(255,255,255,0.06)" : "rgba(28,25,23,0.05)"}
-        stroke={dark ? "rgba(245,183,0,0.35)" : "rgba(180,83,9,0.25)"}
+        stroke={dark ? "rgba(255,253,248,0.28)" : "rgba(49,92,115,0.28)"}
         strokeWidth="3.5"
       />
       <path
         ref={pathRef}
         d={ROUTE_PATH}
         fill="none"
-        stroke="#F5B700"
+        stroke="#E0AD24"
         strokeWidth="3"
         strokeLinecap="round"
       />
@@ -152,7 +152,7 @@ export function RouteSignature({
           }}
           transform={`translate(${stop.x}, ${stop.y})`}
         >
-          <circle r="5.5" fill="#F5B700" stroke="#1c1917" strokeWidth="2" />
+          <circle r="5.5" fill="#E0AD24" stroke="#16372B" strokeWidth="2" />
           <text
             x="11"
             y="-7"
@@ -163,7 +163,7 @@ export function RouteSignature({
           <text
             x="11"
             y="7"
-            className={`text-[11px] font-medium uppercase tracking-wide ${dark ? "fill-amber-200" : "fill-amber-700"}`}
+            className={`text-[11px] font-medium uppercase tracking-wide ${dark ? "fill-primary-soft" : "fill-trust"}`}
           >
             {stop.sub}
           </text>

@@ -16,8 +16,8 @@ const footerLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-foreground py-10 text-amber-50">
-      <div className="container grid gap-6 text-sm text-amber-50/75 sm:grid-cols-[1fr_auto] sm:items-start">
+    <footer className="bg-brand-strong py-10 text-background">
+      <div className="container grid gap-6 text-sm text-background/75 sm:grid-cols-[1fr_auto] sm:items-start">
         <div>
           <p className="font-serif text-lg font-semibold text-white">
             TripMate Georgia by Must See Georgia
@@ -66,7 +66,7 @@ export function Footer() {
           </a>
         </div>
       </div>
-      <div className="container mt-6 border-t border-white/10 pt-6 text-xs text-amber-50/60">
+      <div className="container mt-6 border-t border-background/15 pt-6 text-xs text-background/60">
         © {new Date().getFullYear()} TripMate Georgia. Built for first-time
         visitors exploring Georgia.
       </div>

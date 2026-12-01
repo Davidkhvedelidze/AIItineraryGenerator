@@ -49,7 +49,7 @@ export function TourReviews({ reviews, tripadvisorUrl }: TourReviewsProps) {
       className="scroll-mt-24 space-y-4"
     >
       <div>
-        <p className="text-sm font-semibold uppercase tracking-wide text-amber-700">
+        <p className="text-sm font-semibold uppercase tracking-wide text-trust">
           Social proof
         </p>
         <h2 id="tour-reviews-heading" className="mt-1 text-2xl font-semibold tracking-tight">

@@ -33,11 +33,11 @@ export function GalleryCard({ item }: { item: GalleryListItem }) {
         </h3>
 
         <div className="flex flex-wrap gap-2 text-xs">
-          <span className="inline-flex items-center gap-1 rounded-full bg-primary-soft px-2.5 py-1 font-medium text-amber-800">
+          <span className="inline-flex items-center gap-1 rounded-full bg-primary-soft px-2.5 py-1 font-medium text-trust">
             <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
             {item.tripLength} days
           </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-primary-soft px-2.5 py-1 font-medium text-amber-800">
+          <span className="inline-flex items-center gap-1 rounded-full bg-primary-soft px-2.5 py-1 font-medium text-trust">
             <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
             {item.regionLabel}
           </span>

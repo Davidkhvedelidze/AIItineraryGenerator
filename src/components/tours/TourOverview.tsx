@@ -31,7 +31,7 @@ export function TourOverview({ overview }: TourOverviewProps) {
   return (
     <section id="overview" className="scroll-mt-24 space-y-5">
       <div>
-        <p className="text-sm font-semibold uppercase tracking-wide text-amber-700">
+        <p className="text-sm font-semibold uppercase tracking-wide text-trust">
           Overview
         </p>
         <h2 className="mt-1 text-2xl font-semibold tracking-tight">
@@ -104,7 +104,7 @@ export function TourOverview({ overview }: TourOverviewProps) {
                 return (
                   <a
                     href={href}
-                    className="font-medium text-secondary-gold underline-offset-4 hover:text-amber-700 hover:underline"
+                    className="font-medium text-secondary-gold underline-offset-4 hover:text-trust hover:underline"
                     rel={isExternal ? "noopener noreferrer" : undefined}
                     target={isExternal ? "_blank" : undefined}
                   >

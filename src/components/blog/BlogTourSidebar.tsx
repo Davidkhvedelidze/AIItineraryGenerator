@@ -61,7 +61,7 @@ export function BlogTourSidebar({ tours }: BlogTourSidebarProps) {
                   />
                 </div>
                 <div className="p-3.5">
-                  <h3 className="line-clamp-2 text-sm font-semibold leading-5 tracking-tight transition group-hover:text-amber-700">
+                  <h3 className="line-clamp-2 text-sm font-semibold leading-5 tracking-tight transition group-hover:text-trust">
                     {tour.title}
                   </h3>
                   <div

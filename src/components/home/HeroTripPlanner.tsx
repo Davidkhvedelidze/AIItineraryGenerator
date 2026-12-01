@@ -120,11 +120,11 @@ const primaryButtonClass =
 // antd derives hover/active shades from real colors, so these mirror the HSL tokens in globals.css.
 const datePickerTheme: ThemeConfig = {
   token: {
-    colorPrimary: "#292005", // --foreground: selected days match the selected pills
-    colorText: "#292005",
-    colorTextPlaceholder: "rgba(98, 87, 65, 0.7)", // --muted-foreground/70
-    colorBorder: "#e1d7c2", // --border
-    colorBgContainer: "#ffffff", // --background
+    colorPrimary: "#1f4d3a",
+    colorText: "#1f4d3a",
+    colorTextPlaceholder: "rgba(93, 102, 95, 0.72)",
+    colorBorder: "#d7dccf",
+    colorBgContainer: "#fffdf8",
     colorError: "#b91c1c", // matches --destructive
     borderRadius: 12,
     borderRadiusLG: 16,
@@ -133,10 +133,10 @@ const datePickerTheme: ThemeConfig = {
   components: {
     DatePicker: {
       inputFontSize: 15,
-      hoverBorderColor: "rgba(41, 32, 5, 0.4)",
-      activeBorderColor: "rgba(41, 32, 5, 0.4)",
-      activeShadow: "0 0 0 2px rgba(217, 154, 0, 0.4)", // --ring/40
-      cellHoverBg: "#f4efe1", // --muted
+      hoverBorderColor: "rgba(49, 92, 115, 0.55)",
+      activeBorderColor: "#315c73",
+      activeShadow: "0 0 0 2px rgba(49, 92, 115, 0.22)",
+      cellHoverBg: "#e7eff3",
     },
   },
 };

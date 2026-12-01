@@ -275,7 +275,7 @@ function InclusionCard({
             <Icon
               className={
                 positive
-                  ? "mt-0.5 h-4 w-4 shrink-0 text-amber-700"
+                  ? "mt-0.5 h-4 w-4 shrink-0 text-trust"
                   : "mt-0.5 h-4 w-4 shrink-0 text-muted-foreground"
               }
               aria-hidden="true"
@@ -294,7 +294,7 @@ function InclusionsSection({ tour }: { tour: Tour }) {
   return (
     <section id="included" className="scroll-mt-24 space-y-5">
       <div>
-        <p className="text-sm font-semibold uppercase tracking-wide text-amber-700">
+        <p className="text-sm font-semibold uppercase tracking-wide text-trust">
           What is covered
         </p>
         <h2 className="mt-1 text-2xl font-semibold tracking-tight">
@@ -323,7 +323,7 @@ function ImportantNotes({ notes }: { notes?: string[] }) {
       className="scroll-mt-24 rounded-2xl border bg-card p-5 shadow-sm"
     >
       <div className="flex items-center gap-2">
-        <Info className="h-5 w-5 text-amber-700" aria-hidden="true" />
+        <Info className="h-5 w-5 text-trust" aria-hidden="true" />
         <h2 className="text-xl font-semibold tracking-tight">
           Important notes
         </h2>
@@ -483,7 +483,7 @@ export default async function TourDetailPage(props: TourPageProps) {
             {relatedTours.length > 0 ? (
               <section className="space-y-5">
                 <div>
-                  <p className="text-sm font-semibold uppercase tracking-wide text-amber-700">
+                  <p className="text-sm font-semibold uppercase tracking-wide text-trust">
                     Keep exploring
                   </p>
                   <h2 className="mt-1 text-2xl font-semibold tracking-tight">

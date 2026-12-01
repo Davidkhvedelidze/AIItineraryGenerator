@@ -92,11 +92,11 @@ export function buildLeadNotificationEmail(lead: Lead) {
       ? `<a href="${escapeHtml(chatUrl)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 16px;border-radius:999px;background:#25D366;color:#fff;font-weight:600;text-decoration:none">Reply on WhatsApp</a>`
       : "",
     lead.link
-      ? `<a href="${escapeHtml(lead.link.url)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 16px;border-radius:999px;background:#292005;color:#fff;font-weight:600;text-decoration:none">${escapeHtml(lead.link.label)}</a>`
+      ? `<a href="${escapeHtml(lead.link.url)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 16px;border-radius:999px;background:#1f4d3a;color:#fffdf8;font-weight:600;text-decoration:none">${escapeHtml(lead.link.label)}</a>`
       : "",
   ].join("");
 
-  const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px;line-height:1.5;color:#292005;max-width:560px">
+  const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px;line-height:1.5;color:#1f4d3a;max-width:560px">
 <h2 style="margin:0 0 12px;font-size:20px">New lead: ${escapeHtml(lead.headline)}</h2>
 <table style="border-collapse:collapse;width:100%">${rows
     .map(
@@ -104,7 +104,7 @@ export function buildLeadNotificationEmail(lead: Lead) {
         `<tr><td style="padding:6px 12px 6px 0;color:#625741;white-space:nowrap;vertical-align:top">${escapeHtml(label)}</td><td style="padding:6px 0;font-weight:600">${escapeHtml(value)}</td></tr>`,
     )
     .join("")}</table>
-${note ? `<p style="margin:16px 0 0;padding:12px 16px;background:#f4efe1;border-radius:12px;white-space:pre-wrap">${escapeHtml(note)}</p>` : ""}
+${note ? `<p style="margin:16px 0 0;padding:12px 16px;background:#f3ebdd;border-radius:12px;white-space:pre-wrap">${escapeHtml(note)}</p>` : ""}
 ${actions ? `<p style="margin:20px 0 0">${actions}</p>` : ""}
 ${lead.email ? `<p style="margin:16px 0 0;color:#625741;font-size:13px">Reply to this email to answer the traveler directly.</p>` : ""}
 </div>`;

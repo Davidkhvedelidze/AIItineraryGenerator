@@ -71,14 +71,14 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-stone-200/80 bg-background/90 shadow-sm backdrop-blur-xl supports-[backdrop-filter]:bg-background/80">
+    <header className="sticky top-0 z-50 border-b border-border/90 bg-background shadow-sm backdrop-blur-xl supports-[backdrop-filter]:bg-background/82">
       <div className="container flex h-[var(--header-height)] items-center justify-between gap-4">
         <Link
           href="/"
           className="group inline-flex items-center gap-3 rounded-full pr-2 transition-opacity hover:opacity-90"
           aria-label="TripMate Georgia home"
         >
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white ring-1 ring-stone-200 transition-transform group-hover:scale-105">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-card ring-1 ring-border transition-transform group-hover:scale-105">
             <Image
               src={Logo}
               alt="TripMate Georgia"
@@ -113,7 +113,7 @@ export function Header() {
                     "whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors lg:px-4",
                     active
                       ? "bg-primary-soft text-foreground"
-                      : "text-stone-700 hover:bg-primary-soft hover:text-foreground",
+                      : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
                   )}
                 >
                   {link.label}
@@ -158,7 +158,7 @@ export function Header() {
 
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-700 shadow-sm transition-colors hover:bg-stone-50 md:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm transition-colors hover:bg-accent md:hidden"
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
               onClick={() => setIsOpen((value) => !value)}
@@ -174,7 +174,7 @@ export function Header() {
       </div>
 
       {isOpen ? (
-        <div className="border-t border-stone-200/80 bg-background/95 px-4 py-3 shadow-lg backdrop-blur-xl md:hidden">
+        <div className="border-t border-border/90 bg-background/95 px-4 py-3 shadow-lg backdrop-blur-xl md:hidden">
           <nav className="container grid gap-2" aria-label="Mobile navigation">
             {navLinks.map((link) => {
               const active = isActive(link.href);
@@ -189,7 +189,7 @@ export function Header() {
                     "rounded-2xl px-4 py-3 text-sm font-semibold transition-colors",
                     active
                       ? "bg-primary-soft text-foreground"
-                      : "text-stone-700 hover:bg-white hover:text-foreground",
+                      : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
                   )}
                 >
                   {link.label}
