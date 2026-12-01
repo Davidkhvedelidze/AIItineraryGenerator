@@ -11,7 +11,7 @@ export function TourHighlights({ highlights }: TourHighlightsProps) {
   return (
     <section id="highlights" className="scroll-mt-24 space-y-5">
       <div>
-        <p className="text-sm font-semibold uppercase tracking-wide text-amber-700">
+        <p className="text-sm font-semibold uppercase tracking-wide text-trust">
           Why travelers choose it
         </p>
         <h2 className="mt-1 text-2xl font-semibold tracking-tight">Highlights</h2>
@@ -25,9 +25,9 @@ export function TourHighlights({ highlights }: TourHighlightsProps) {
           >
             <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-secondary">
               {index === 0 ? (
-                <Sparkles className="h-4 w-4 text-amber-700" aria-hidden="true" />
+                <Sparkles className="h-4 w-4 text-trust" aria-hidden="true" />
               ) : (
-                <CheckCircle2 className="h-4 w-4 text-amber-700" aria-hidden="true" />
+                <CheckCircle2 className="h-4 w-4 text-trust" aria-hidden="true" />
               )}
             </div>
             <p className="text-sm leading-6 text-muted-foreground">{item}</p>

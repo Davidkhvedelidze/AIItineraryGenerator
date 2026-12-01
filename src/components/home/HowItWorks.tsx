@@ -31,7 +31,7 @@ export function HowItWorks() {
       <div className="container">
         <ScrollReveal className="grid gap-8 lg:grid-cols-[0.76fr_1fr] lg:items-end">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-amber-700">
+            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-trust">
               How it works
             </p>
             <h2 className="mt-3 max-w-2xl font-serif text-4xl font-semibold leading-tight tracking-normal text-foreground sm:text-5xl">
@@ -52,12 +52,12 @@ export function HowItWorks() {
             return (
               <article
                 key={step.title}
-                className="relative overflow-hidden rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-yellow-900/10"
+                className="relative overflow-hidden rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-foreground/10"
               >
                 <div className="absolute right-4 top-3 font-serif text-5xl font-semibold text-stone-300">
                   {step.kicker}
                 </div>
-                <span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-primary text-stone-950">
+                <span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <h3 className="relative mt-5 text-lg font-semibold leading-7 text-foreground">
@@ -73,10 +73,10 @@ export function HowItWorks() {
 
         {/* <ScrollReveal
           delay={0.15}
-          className="mt-5 flex flex-col gap-3 rounded-2xl border border-yellow-200 bg-primary px-5 py-4 text-sm leading-6 text-stone-950 shadow-lg shadow-yellow-900/10 sm:flex-row sm:items-center"
+          className="mt-5 flex flex-col gap-3 rounded-2xl border border-primary-hover/40 bg-primary px-5 py-4 text-sm leading-6 text-primary-foreground shadow-lg shadow-foreground/10 sm:flex-row sm:items-center"
         >
           <Sparkles
-            className="h-5 w-5 shrink-0 text-stone-950"
+            className="h-5 w-5 shrink-0 text-primary-soft"
             aria-hidden="true"
           />
           <span>

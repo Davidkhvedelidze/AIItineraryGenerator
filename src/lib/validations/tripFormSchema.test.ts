@@ -80,4 +80,28 @@ describe("tripFormSchema request validation", () => {
 
     expect(result.success).toBe(false);
   });
+
+  it("allows an anonymous itinerary preview with an empty email", () => {
+    const result = tripFormSchema.safeParse({
+      ...withTravelDates(
+        "2026-08-01T10:00:00.000Z",
+        "2026-08-06T18:00:00.000Z",
+      ),
+      email: "",
+    });
+
+    expect(result.success).toBe(true);
+  });
+
+  it("allows travelers to skip interests", () => {
+    const result = tripFormSchema.safeParse({
+      ...withTravelDates(
+        "2026-08-01T10:00:00.000Z",
+        "2026-08-06T18:00:00.000Z",
+      ),
+      interests: [],
+    });
+
+    expect(result.success).toBe(true);
+  });
 });

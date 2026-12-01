@@ -75,6 +75,9 @@ function tripAnalyticsParams(formData: TripFormData) {
     trip_duration: formData.days,
     travelers_count: formData.travelers,
     tour_type: formData.tourType,
+    date_mode: formData.flexibleDates ? "flexible" : "exact",
+    interests_count: formData.interests.length,
+    has_contact: Boolean(formData.email.trim() || formData.mobileNumber?.trim()),
   };
 }
 
@@ -170,10 +173,13 @@ export function useItineraryGenerator() {
           "itinerary_generate_success",
           tripAnalyticsParams(formData),
         );
-        trackEvent("generate_lead", {
-          lead_type: "planner",
-          has_whatsapp: Boolean(formData.mobileNumber?.trim()),
-        });
+        if (formData.email.trim() || formData.mobileNumber?.trim()) {
+          trackEvent("generate_lead", {
+            lead_type: "planner",
+            has_email: Boolean(formData.email.trim()),
+            has_whatsapp: Boolean(formData.mobileNumber?.trim()),
+          });
+        }
       } catch (error) {
         if (error instanceof DOMException && error.name === "AbortError") {
           if (timedOut) {

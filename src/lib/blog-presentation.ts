@@ -1,4 +1,4 @@
-import type { PortableTextBlock } from "next-sanity";
+import type { PortableTextBlock } from "@portabletext/types";
 
 export function formatBlogDate(
   value?: string,

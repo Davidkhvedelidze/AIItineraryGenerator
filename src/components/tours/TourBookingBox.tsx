@@ -66,14 +66,14 @@ export function TourBookingBox({ tour, compact = false }: TourBookingBoxProps) {
       <div className="grid gap-2 text-sm text-muted-foreground">
         {/* {tour.maxTravelers ? (
           <p className="inline-flex items-center gap-2 rounded-xl bg-muted px-3 py-2">
-            <Users className="h-4 w-4 text-amber-700" aria-hidden="true" />
+            <Users className="h-4 w-4 text-trust" aria-hidden="true" />
             Up to {tour.maxTravelers} travelers
           </p>
         ) : null} */}
         {/* {pickupLine ? (
           <p className="inline-flex items-start gap-2 rounded-xl bg-muted px-3 py-2">
             <PlaneLanding
-              className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
+              className="mt-0.5 h-4 w-4 shrink-0 text-trust"
               aria-hidden="true"
             />
             <span>{pickupLine}</span>
@@ -82,16 +82,16 @@ export function TourBookingBox({ tour, compact = false }: TourBookingBoxProps) {
         {tour.confirmationMethod ? (
           <p className="inline-flex items-start gap-2 rounded-xl bg-muted px-3 py-2">
             <ShieldCheck
-              className="h-4 w-4 text-amber-700"
+              className="h-4 w-4 text-trust"
               aria-hidden="true"
             />
             <span>{tour.confirmationMethod}</span>
           </p>
         ) : null}
         {/* {tour.cancellationPolicy ? (
-          <p className="inline-flex items-start gap-2 rounded-xl bg-amber-50 px-3 py-2 text-stone-900">
+          <p className="inline-flex items-start gap-2 rounded-xl bg-trust-soft px-3 py-2 text-stone-900">
             <BadgeCheck
-              className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
+              className="mt-0.5 h-4 w-4 shrink-0 text-trust"
               aria-hidden="true"
             />
             <span>{tour.cancellationPolicy}</span>
@@ -143,7 +143,7 @@ export function TourBookingBox({ tour, compact = false }: TourBookingBoxProps) {
             : "sticky top-[calc(var(--header-height)+var(--tour-nav-height))] rounded-2xl border bg-card p-5 shadow-sm"
         }
       >
-        <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">
+        <p className="text-xs font-semibold uppercase tracking-wide text-trust">
           Secure your date
         </p>
         <h2 className="mt-1 text-lg font-semibold tracking-tight">
@@ -160,7 +160,7 @@ export function TourBookingBox({ tour, compact = false }: TourBookingBoxProps) {
         title="Request direct booking"
         open={open}
         onClose={() => setOpen(false)}
-        width="min(100vw, 520px)"
+        size="min(100vw, 520px)"
         styles={{ body: { paddingBottom: 24 } }}
       >
         <TourBookingForm

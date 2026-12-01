@@ -12,7 +12,7 @@ function DetailRow({ label, value }: { label: string; value?: string }) {
 
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-amber-700">
+      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-trust">
         {label}
       </p>
       <p className="mt-1.5 text-[15px] leading-7 text-foreground/90">{value}</p>
@@ -58,7 +58,7 @@ export function DaySection({
       ) : null}
       <span
         aria-hidden="true"
-        className="relative z-10 hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border border-stone-300 bg-background text-xs font-semibold text-amber-800 shadow-sm sm:flex"
+        className="relative z-10 hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border border-stone-300 bg-background text-xs font-semibold text-trust shadow-sm sm:flex"
       >
         {numeral}
       </span>
@@ -80,7 +80,7 @@ export function DaySection({
                 {cleanText(day.foodSuggestion) ? (
                   <p className="flex gap-2 text-sm leading-6 text-muted-foreground">
                     <Utensils
-                      className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-trust"
                       aria-hidden="true"
                     />
                     <span>{day.foodSuggestion}</span>
@@ -89,7 +89,7 @@ export function DaySection({
                 {cleanText(day.travelTip) ? (
                   <p className="flex gap-2 text-sm leading-6 text-muted-foreground">
                     <Lightbulb
-                      className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-trust"
                       aria-hidden="true"
                     />
                     <span>{day.travelTip}</span>

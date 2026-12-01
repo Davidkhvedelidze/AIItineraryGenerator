@@ -15,7 +15,14 @@ const itinerary: ItineraryResult = {
   pricePerPerson: "50", estimatedBudget: "100", includedServices: [], notIncludedServices: [],
   bestFor: [], packingTips: [], transportTips: [], localFoodToTry: [], bookingSuggestion: "", overnightStayPlan: [],
 };
-const metrics = { trip_duration: 5, travelers_count: 2, tour_type: "private-guided" };
+const metrics = {
+  trip_duration: 5,
+  travelers_count: 2,
+  tour_type: "private-guided",
+  date_mode: "exact",
+  interests_count: 0,
+  has_contact: true,
+};
 const gtag = vi.fn();
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.useRealTimers(); gtag.mockReset(); delete window.gtag; });
 
@@ -39,6 +46,7 @@ it("tracks successful generation once and excludes form content", async () => {
   // The lead event carries only coarse flags, never contact details.
   expect(gtag).toHaveBeenLastCalledWith("event", "generate_lead", {
     lead_type: "planner",
+    has_email: true,
     has_whatsapp: expect.any(Boolean),
   });
 });

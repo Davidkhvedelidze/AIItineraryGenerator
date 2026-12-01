@@ -43,12 +43,13 @@ function AdminLoginForm({ error }: { error?: string }) {
   );
 }
 
-export default async function AdminGalleryPage({
-  searchParams,
-}: {
-  searchParams: { error?: string };
-}) {
-  if (!isAdminAuthorized()) {
+export default async function AdminGalleryPage(
+  props: {
+    searchParams: Promise<{ error?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  if (!(await isAdminAuthorized())) {
     return <AdminLoginForm error={searchParams.error} />;
   }
 

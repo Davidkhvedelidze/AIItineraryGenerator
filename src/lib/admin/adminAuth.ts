@@ -59,6 +59,7 @@ export function sanitizeAdminRedirect(value: unknown, fallback = "/admin/gallery
   return value;
 }
 
-export function isAdminAuthorized(): boolean {
-  return verifyAdminSessionToken(cookies().get(ADMIN_SESSION_COOKIE)?.value);
+export async function isAdminAuthorized(): Promise<boolean> {
+  const cookieStore = await cookies();
+  return verifyAdminSessionToken(cookieStore.get(ADMIN_SESSION_COOKIE)?.value);
 }

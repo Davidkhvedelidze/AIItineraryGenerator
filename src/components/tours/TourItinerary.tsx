@@ -27,7 +27,7 @@ export function TourItinerary({ items }: TourItineraryProps) {
         className="scroll-mt-24 space-y-5"
       >
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-amber-700">
+          <p className="text-sm font-semibold uppercase tracking-wide text-trust">
             Route plan
           </p>
           <h2 id="tour-itinerary-heading" className="mt-1 text-2xl font-semibold tracking-tight">
@@ -55,7 +55,7 @@ export function TourItinerary({ items }: TourItineraryProps) {
                   className="flex items-start gap-2 rounded-xl border bg-muted/50 px-3 py-2.5"
                 >
                   <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-trust"
                     aria-hidden="true"
                   />
                   <span>{stop}</span>
@@ -66,13 +66,13 @@ export function TourItinerary({ items }: TourItineraryProps) {
           <div className="flex flex-wrap gap-2 text-xs font-medium text-muted-foreground">
             {typeof item.mealsIncluded === "boolean" ? (
               <span className="inline-flex items-center gap-1 rounded-full border bg-background px-3 py-1">
-                <Utensils className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
+                <Utensils className="h-3.5 w-3.5 text-trust" aria-hidden="true" />
                 Meals: {item.mealsIncluded ? "included" : "not included"}
               </span>
             ) : null}
             {typeof item.accommodationIncluded === "boolean" ? (
               <span className="inline-flex items-center gap-1 rounded-full border bg-background px-3 py-1">
-                <Bed className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
+                <Bed className="h-3.5 w-3.5 text-trust" aria-hidden="true" />
                 Stay: {item.accommodationIncluded ? "included" : "not included"}
               </span>
             ) : null}
@@ -89,7 +89,7 @@ export function TourItinerary({ items }: TourItineraryProps) {
       className="scroll-mt-24 space-y-5"
     >
       <div>
-        <p className="text-sm font-semibold uppercase tracking-wide text-amber-700">
+        <p className="text-sm font-semibold uppercase tracking-wide text-trust">
           Route plan
         </p>
         <h2 id="tour-itinerary-heading" className="mt-1 text-2xl font-semibold tracking-tight">
@@ -107,7 +107,7 @@ export function TourItinerary({ items }: TourItineraryProps) {
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">
+                <p className="text-xs font-semibold uppercase tracking-wide text-trust">
                   Day {item.day ?? index + 1}
                 </p>
                 {item.region ? (
@@ -126,7 +126,7 @@ export function TourItinerary({ items }: TourItineraryProps) {
                   {item.stops.map((stop) => (
                     <li key={stop} className="inline-flex gap-2 rounded-xl bg-muted px-3 py-2">
                       <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-trust"
                         aria-hidden="true"
                       />
                       <span>{stop}</span>
@@ -137,13 +137,13 @@ export function TourItinerary({ items }: TourItineraryProps) {
               <div className="mt-4 flex flex-wrap gap-2 text-xs font-medium text-muted-foreground">
                 {typeof item.mealsIncluded === "boolean" ? (
                   <span className="inline-flex items-center gap-1 rounded-full border bg-background px-3 py-1">
-                    <Utensils className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
+                    <Utensils className="h-3.5 w-3.5 text-trust" aria-hidden="true" />
                     Meals: {item.mealsIncluded ? "included" : "not included"}
                   </span>
                 ) : null}
                 {typeof item.accommodationIncluded === "boolean" ? (
                   <span className="inline-flex items-center gap-1 rounded-full border bg-background px-3 py-1">
-                    <Bed className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
+                    <Bed className="h-3.5 w-3.5 text-trust" aria-hidden="true" />
                     Stay: {item.accommodationIncluded ? "included" : "not included"}
                   </span>
                 ) : null}

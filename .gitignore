@@ -10,3 +10,10 @@ tsconfig.tsbuildinfo
 sanity/.sanity
 sanity/dist
 .tsbuildinfo
+# Markdown files (drafts, SEO output, reports) — keep project docs tracked
+*.md
+!README.md
+!AGENTS.md
+!CLAUDE.md
+!**/SKILL.md
+!docs/**/*.md

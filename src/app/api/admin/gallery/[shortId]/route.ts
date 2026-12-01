@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { InvalidJsonBodyError, RequestBodyTooLargeError, readJsonBody } from "@/lib/api/readJsonBody";
 import { isAdminAuthorized } from "@/lib/admin/adminAuth";
 import { updateGallerySharingStatus } from "@/lib/supabase/itineraryRequests";
 
@@ -7,11 +8,9 @@ const actionSchema = z.object({
   action: z.enum(["approve", "reject"]),
 });
 
-export async function POST(
-  request: Request,
-  { params }: { params: { shortId: string } },
-) {
-  if (!isAdminAuthorized()) {
+export async function POST(request: Request, props: { params: Promise<{ shortId: string }> }) {
+  const params = await props.params;
+  if (!(await isAdminAuthorized())) {
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
 
@@ -21,7 +20,7 @@ export async function POST(
   }
 
   try {
-    const body = await request.json();
+    const body = await readJsonBody(request);
     const { action } = actionSchema.parse(body);
     const status = action === "approve" ? "approved" : "rejected";
 
@@ -36,6 +35,14 @@ export async function POST(
 
     return NextResponse.json({ ok: true, status });
   } catch (error) {
+    if (error instanceof RequestBodyTooLargeError) {
+      return NextResponse.json({ error: "Request too large." }, { status: 413 });
+    }
+
+    if (error instanceof InvalidJsonBodyError) {
+      return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+    }
+
     if (error instanceof z.ZodError) {
       return NextResponse.json(
         { error: error.errors[0]?.message || "Invalid request." },

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { GalleryCard } from "@/components/gallery/GalleryCard";
@@ -22,7 +23,7 @@ export default async function CommunityGalleryPage() {
       <main className="flex-1">
         <div className="container py-10">
           <div className="mx-auto max-w-3xl space-y-3 text-center">
-            <p className="text-sm font-semibold uppercase tracking-wide text-amber-700">
+            <p className="text-sm font-semibold uppercase tracking-wide text-trust">
               Community trip ideas
             </p>
             <h1 className="font-serif text-4xl font-semibold tracking-tight text-foreground">
@@ -43,9 +44,9 @@ export default async function CommunityGalleryPage() {
           ) : (
             <p className="mx-auto mt-12 max-w-md text-center text-sm text-muted-foreground">
               No community trip ideas yet — check back soon, or{" "}
-              <a href="/#trip-planner" className="font-medium text-primary underline">
+              <Link href="/#trip-planner" className="font-medium text-primary underline">
                 build your own itinerary
-              </a>{" "}
+              </Link>{" "}
               and be the first to share one.
             </p>
           )}

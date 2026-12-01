@@ -46,6 +46,8 @@ export type TripFormData = {
   travelDates: [string, string];
   /** True when the form only asked for days, so the times in travelDates are placeholders. */
   flightTimesUnknown?: boolean;
+  /** True when the traveler chose a duration without committing to exact calendar dates. */
+  flexibleDates?: boolean;
   arrivalAirport: GeorgianAirport;
   departureAirport: GeorgianAirport;
   preferredCities: PreferredCity[];

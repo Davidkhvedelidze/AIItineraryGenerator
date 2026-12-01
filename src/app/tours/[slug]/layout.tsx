@@ -7,9 +7,10 @@ export default async function TourLayout({
   params,
 }: {
   children: ReactNode;
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const tour = await getTourBySlug(params.slug);
+  const { slug } = await params;
+  const tour = await getTourBySlug(slug);
 
   // Check outside this segment's loading boundary, before a 200 is streamed.
   // Keep the listing's loading boundary in (listing), not above this layout.

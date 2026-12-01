@@ -31,7 +31,7 @@ function DetailCard({
     <article className="rounded-2xl border bg-card p-5 shadow-sm">
       <div className="flex items-center gap-2">
         <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-secondary">
-          <Icon className="h-5 w-5 text-amber-700" aria-hidden="true" />
+          <Icon className="h-5 w-5 text-trust" aria-hidden="true" />
         </span>
         <h3 className="font-semibold tracking-tight">{title}</h3>
       </div>
@@ -103,7 +103,7 @@ export function TourBookingDetails({ tour }: TourBookingDetailsProps) {
   return (
     <section id="details" className="scroll-mt-24 space-y-5">
       <div>
-        <p className="text-sm font-semibold uppercase tracking-wide text-amber-700">
+        <p className="text-sm font-semibold uppercase tracking-wide text-trust">
           Booking details
         </p>
         <h2 className="mt-1 text-2xl font-semibold tracking-tight">

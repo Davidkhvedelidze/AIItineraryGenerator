@@ -19,16 +19,15 @@ import { getAllTours } from "@/lib/tours";
 import { getApprovedGalleryItinerary } from "@/lib/supabase/itineraryRequests";
 
 type CommunityDetailPageProps = {
-  params: { shortId: string };
+  params: Promise<{ shortId: string }>;
 };
 
 function cleanText(value?: string | null): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
-export async function generateMetadata({
-  params,
-}: CommunityDetailPageProps): Promise<Metadata> {
+export async function generateMetadata(props: CommunityDetailPageProps): Promise<Metadata> {
+  const params = await props.params;
   const itinerary = await getApprovedGalleryItinerary(params.shortId);
 
   if (!itinerary) {
@@ -64,7 +63,8 @@ export async function generateMetadata({
 
 export const revalidate = 300;
 
-export default async function CommunityDetailPage({ params }: CommunityDetailPageProps) {
+export default async function CommunityDetailPage(props: CommunityDetailPageProps) {
+  const params = await props.params;
   const itinerary = await getApprovedGalleryItinerary(params.shortId);
   if (!itinerary) notFound();
 

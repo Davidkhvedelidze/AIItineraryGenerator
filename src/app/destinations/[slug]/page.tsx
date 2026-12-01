@@ -24,7 +24,7 @@ import type { Destination } from "@/types/sanity-destination";
 import styles from "@/components/blog/blog.module.css";
 
 type DestinationPageProps = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
 const destinationTypeLabels: Record<string, string> = {
@@ -46,7 +46,8 @@ function getMetaDescription(destination: Destination) {
   return destination.metaDescription?.trim() || destination.excerpt || undefined;
 }
 
-export async function generateMetadata({ params }: DestinationPageProps): Promise<Metadata> {
+export async function generateMetadata(props: DestinationPageProps): Promise<Metadata> {
+  const params = await props.params;
   const destination = await getLiveDestinationBySlug(params.slug);
   if (!destination) return { title: "Destination Not Found", robots: { index: false, follow: true } };
 
@@ -95,7 +96,8 @@ function buildDestinationJsonLd(destination: Destination, pageUrl: string, image
   };
 }
 
-export default async function DestinationPage({ params }: DestinationPageProps) {
+export default async function DestinationPage(props: DestinationPageProps) {
+  const params = await props.params;
   const destination = await getLiveDestinationBySlug(params.slug);
   if (!destination) notFound();
 

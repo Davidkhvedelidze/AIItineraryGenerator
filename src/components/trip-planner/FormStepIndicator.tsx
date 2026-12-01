@@ -19,7 +19,7 @@ export const FormStepIndicator = memo(function FormStepIndicator({
       </div>
 
       <div className="h-2 w-full overflow-hidden rounded-full bg-stone-100" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progressPercentage} aria-label="Form completion progress">
-        <div className="h-full bg-amber-500 transition-all duration-300" style={{ width: `${progressPercentage}%` }} />
+        <div className="h-full bg-trust-soft0 transition-all duration-300" style={{ width: `${progressPercentage}%` }} />
       </div>
 
       <ol className="grid grid-cols-3 gap-2 text-xs sm:text-sm" aria-label="Trip planner steps">

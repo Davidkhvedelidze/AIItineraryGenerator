@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { InvalidJsonBodyError, RequestBodyTooLargeError, readJsonBody } from "@/lib/api/readJsonBody";
 import { checkRateLimit, checkSupabaseRateLimit, getClientIp } from "@/lib/rateLimit";
 import { submitItineraryToGallery } from "@/lib/supabase/itineraryRequests";
 
@@ -12,10 +13,8 @@ const shareRateLimit = {
   windowMs: 60 * 60 * 1000,
 };
 
-export async function POST(
-  request: Request,
-  { params }: { params: { shortId: string } },
-) {
+export async function POST(request: Request, props: { params: Promise<{ shortId: string }> }) {
+  const params = await props.params;
   const shortId = params.shortId?.trim();
 
   if (!shortId) {
@@ -23,7 +22,7 @@ export async function POST(
   }
 
   try {
-    const body = await request.json();
+    const body = await readJsonBody(request);
     const { title } = shareRequestSchema.parse(body);
 
     const rateLimitKey = `gallery-share:${getClientIp(request)}:${shortId}`;
@@ -57,6 +56,14 @@ export async function POST(
 
     return NextResponse.json({ ok: true });
   } catch (error) {
+    if (error instanceof RequestBodyTooLargeError) {
+      return NextResponse.json({ error: "Request too large." }, { status: 413 });
+    }
+
+    if (error instanceof InvalidJsonBodyError) {
+      return NextResponse.json({ error: "Invalid submission." }, { status: 400 });
+    }
+
     if (error instanceof z.ZodError) {
       return NextResponse.json(
         { error: error.errors[0]?.message || "Invalid submission." },

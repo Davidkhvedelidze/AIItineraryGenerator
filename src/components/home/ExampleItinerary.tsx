@@ -40,7 +40,7 @@ export function ExampleItinerary() {
     <section className="bg-background py-12 md:py-16">
       <div className="container grid gap-8 lg:grid-cols-[0.72fr_1fr] lg:items-start">
         <ScrollReveal className="lg:sticky lg:top-24">
-          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-amber-700">
+          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-trust">
             Route preview
           </p>
           <h2 className="mt-3 max-w-xl font-serif text-4xl font-semibold leading-tight tracking-normal text-foreground sm:text-5xl">
@@ -61,7 +61,7 @@ export function ExampleItinerary() {
                   key={benefit.label}
                   className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm font-semibold text-foreground shadow-sm"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-800">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-trust-soft text-trust">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
                   {benefit.label}
@@ -73,20 +73,20 @@ export function ExampleItinerary() {
 
         <ScrollReveal
           delay={0.15}
-          className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xl shadow-yellow-900/10"
+          className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xl shadow-foreground/10"
         >
-          <div className="border-b border-yellow-200 bg-primary p-5 text-stone-950 sm:p-6">
+          <div className="border-b border-primary-hover/40 bg-primary p-5 text-primary-foreground sm:p-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-800">
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-soft">
                   Sample route
                 </p>
                 <h3 className="mt-2 font-serif text-3xl font-semibold tracking-normal">
                   4 days: Tbilisi, wine, mountains
                 </h3>
               </div>
-              <span className="inline-flex w-fit items-center gap-2 rounded-full border border-black/15 bg-white/25 px-3 py-1 text-sm font-semibold text-stone-950">
-                <MapPin className="h-4 w-4 text-amber-800" aria-hidden="true" />
+              <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-sm font-semibold text-primary-foreground">
+                <MapPin className="h-4 w-4 text-primary-soft" aria-hidden="true" />
                 Tbilisi base
               </span>
             </div>
@@ -98,7 +98,7 @@ export function ExampleItinerary() {
                 key={item.day}
                 className="grid gap-4 p-5 transition hover:bg-stone-50/70 sm:grid-cols-[90px_1fr_auto] sm:items-start"
               >
-                <div className="font-serif text-2xl font-semibold text-amber-700">
+                <div className="font-serif text-2xl font-semibold text-trust">
                   {item.day}
                 </div>
                 <div>
@@ -107,7 +107,7 @@ export function ExampleItinerary() {
                     {item.route}
                   </p>
                 </div>
-                <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 ring-1 ring-amber-200">
+                <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-trust-soft px-3 py-1 text-xs font-bold text-trust ring-1 ring-trust/20">
                   <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
                   {item.tag}
                 </span>
