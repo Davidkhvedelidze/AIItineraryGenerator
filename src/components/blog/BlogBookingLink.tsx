@@ -13,7 +13,12 @@ export function BlogBookingLink({
   postTitle?: string;
   postSlug?: string;
   sourceUrl?: string;
-  location?: "blog_cta" | "blog_cover" | "destination_cta" | "destination_cover";
+  location?:
+    | "blog_cta"
+    | "blog_cover"
+    | "blog_sticky"
+    | "destination_cta"
+    | "destination_cover";
   className?: string;
   label?: string;
 }) {

@@ -62,7 +62,7 @@ export function ShareToGalleryButton({
 
   if (sharingStatus === "pending") {
     return (
-      <span className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-4 py-2 text-sm font-medium text-amber-700">
+      <span className="inline-flex items-center gap-2 rounded-full border border-trust/20 bg-trust-soft px-4 py-2 text-sm font-medium text-trust">
         <Loader2 className="h-4 w-4" aria-hidden="true" />
         Submitted — pending review
       </span>

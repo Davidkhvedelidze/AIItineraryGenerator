@@ -73,12 +73,12 @@ export function GenerationLoadingModal({ isOpen, onCancel }: GenerationLoadingMo
         aria-labelledby="trip-generation-modal-title"
         aria-modal="true"
         role="dialog"
-        className="w-full max-w-md rounded-2xl border border-amber-100 bg-card p-6 text-center shadow-2xl shadow-yellow-900/20"
+        className="w-full max-w-md rounded-2xl border border-trust/15 bg-card p-6 text-center shadow-2xl shadow-foreground/20"
         initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-amber-100 text-stone-900">
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-trust-soft text-stone-900">
           <LoaderCircle className="h-6 w-6 animate-spin" aria-hidden="true" />
         </div>
         <h3 id="trip-generation-modal-title" className="text-lg font-semibold">

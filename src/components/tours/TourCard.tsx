@@ -10,6 +10,7 @@ import { urlFor } from "@/lib/sanity/image";
 
 type TourCardProps = {
   tour: TourListItem;
+  clickLocation?: "tour_card" | "itinerary_recommendation" | "blog_recommendation";
 };
 
 function getAverageRating(tour: TourListItem) {
@@ -23,7 +24,7 @@ function getAverageRating(tour: TourListItem) {
   };
 }
 
-export function TourCard({ tour }: TourCardProps) {
+export function TourCard({ tour, clickLocation = "tour_card" }: TourCardProps) {
   const imageUrl = tour.mainImage?.asset?._ref
     ? urlFor(tour.mainImage)
         .width(720)
@@ -44,7 +45,7 @@ export function TourCard({ tour }: TourCardProps) {
       className="overflow-hidden rounded-2xl border bg-card shadow-sm transition hover:shadow-md"
     >
       {imageUrl ? (
-        <TourLink tourSlug={tour.slug} clickLocation="tour_card" className="block">
+        <TourLink tourSlug={tour.slug} clickLocation={clickLocation} className="block">
           <Image
             src={imageUrl}
             alt={tour.title}
@@ -70,7 +71,7 @@ export function TourCard({ tour }: TourCardProps) {
         </div>
         <div>
           <h2 className="text-xl font-semibold tracking-tight">
-            <TourLink tourSlug={tour.slug} clickLocation="tour_card" className="hover:text-amber-700">
+            <TourLink tourSlug={tour.slug} clickLocation={clickLocation} className="hover:text-trust">
               {tour.title}
             </TourLink>
           </h2>
@@ -83,7 +84,7 @@ export function TourCard({ tour }: TourCardProps) {
             {tour.duration ? <p>{tour.duration}</p> : null}
             {tour.startingLocation ? (
               <p className="inline-flex items-center gap-1">
-                <MapPin className="h-4 w-4 text-amber-700" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-trust" aria-hidden="true" />
                 <span>{tour.startingLocation}</span>
               </p>
             ) : null}
@@ -105,7 +106,7 @@ export function TourCard({ tour }: TourCardProps) {
           ) : null}
         </div>
         <TourLink
-          tourSlug={tour.slug} clickLocation="tour_card"
+          tourSlug={tour.slug} clickLocation={clickLocation}
           className="inline-flex w-full items-center justify-center rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:bg-primary-hover"
         >
           View tour

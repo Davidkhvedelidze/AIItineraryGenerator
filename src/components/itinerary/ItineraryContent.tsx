@@ -24,7 +24,7 @@ function SummaryList({ title, items }: { title: string; items?: string[] }) {
       <ul className="mt-3 space-y-2">
         {visibleItems.map((item) => (
           <li key={item} className="flex gap-2 text-sm leading-6 text-muted-foreground">
-            <BadgeCheck className="mt-1 h-3.5 w-3.5 shrink-0 text-amber-700" aria-hidden="true" />
+            <BadgeCheck className="mt-1 h-3.5 w-3.5 shrink-0 text-trust" aria-hidden="true" />
             <span>{item}</span>
           </li>
         ))}

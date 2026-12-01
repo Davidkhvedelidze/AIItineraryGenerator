@@ -21,7 +21,7 @@ import { getItineraryRequestByShortId } from "@/lib/supabase/itineraryRequests";
 import type { ItineraryResult, TripFormData } from "@/types/trip";
 
 type ItineraryPageProps = {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 };
 
 function cleanText(value?: string | null): string {
@@ -43,9 +43,8 @@ async function getStoredItinerary(id: string) {
   };
 }
 
-export async function generateMetadata({
-  params,
-}: ItineraryPageProps): Promise<Metadata> {
+export async function generateMetadata(props: ItineraryPageProps): Promise<Metadata> {
+  const params = await props.params;
   const stored = await getStoredItinerary(params.id);
 
   if (!stored) {
@@ -82,7 +81,8 @@ export async function generateMetadata({
   };
 }
 
-export default async function ItineraryPage({ params }: ItineraryPageProps) {
+export default async function ItineraryPage(props: ItineraryPageProps) {
+  const params = await props.params;
   const stored = await getStoredItinerary(params.id);
   if (!stored) notFound();
 

@@ -120,11 +120,11 @@ const primaryButtonClass =
 // antd derives hover/active shades from real colors, so these mirror the HSL tokens in globals.css.
 const datePickerTheme: ThemeConfig = {
   token: {
-    colorPrimary: "#292005", // --foreground: selected days match the selected pills
-    colorText: "#292005",
-    colorTextPlaceholder: "rgba(98, 87, 65, 0.7)", // --muted-foreground/70
-    colorBorder: "#e1d7c2", // --border
-    colorBgContainer: "#ffffff", // --background
+    colorPrimary: "#1f4d3a",
+    colorText: "#1f4d3a",
+    colorTextPlaceholder: "rgba(93, 102, 95, 0.72)",
+    colorBorder: "#d7dccf",
+    colorBgContainer: "#fffdf8",
     colorError: "#b91c1c", // matches --destructive
     borderRadius: 12,
     borderRadiusLG: 16,
@@ -133,10 +133,10 @@ const datePickerTheme: ThemeConfig = {
   components: {
     DatePicker: {
       inputFontSize: 15,
-      hoverBorderColor: "rgba(41, 32, 5, 0.4)",
-      activeBorderColor: "rgba(41, 32, 5, 0.4)",
-      activeShadow: "0 0 0 2px rgba(217, 154, 0, 0.4)", // --ring/40
-      cellHoverBg: "#f4efe1", // --muted
+      hoverBorderColor: "rgba(49, 92, 115, 0.55)",
+      activeBorderColor: "#315c73",
+      activeShadow: "0 0 0 2px rgba(49, 92, 115, 0.22)",
+      cellHoverBg: "#e7eff3",
     },
   },
 };
@@ -172,6 +172,15 @@ function toTravelDates(arrival: string, departure: string): [string, string] {
     dayjs(arrival).hour(10).toISOString(),
     dayjs(departure).hour(18).toISOString(),
   ];
+}
+
+function flexibleTravelDates(days: number): [string, string] {
+  const arrival = dayjs().add(30, "day").startOf("day");
+  const departure = arrival.add(Math.max(1, days) - 1, "day");
+  return toTravelDates(
+    arrival.format("YYYY-MM-DD"),
+    departure.format("YYYY-MM-DD"),
+  );
 }
 
 function firstErrorMessage(error: unknown): string | undefined {
@@ -491,10 +500,12 @@ function ReadyState({
                 We&apos;ve sent it to{" "}
                 <span className="font-medium text-foreground">{email}</span>.
               </>
+            ) : !email && shareId ? (
+              "Your saved plan is ready below. No account or sign-up needed."
             ) : shareId ? (
               "We couldn't email it this time, so keep the link below."
             ) : (
-              "We couldn't save or email it this time. Try again, or message us and we'll send it to you."
+              "We couldn't save the link this time. Try again, or message us and we'll send it to you."
             )}
           </p>
         </div>
@@ -590,6 +601,7 @@ export function HeroTripPlanner() {
       tourDescription: "",
       // This form only asks for days; toTravelDates fills in placeholder times.
       flightTimesUnknown: true,
+      flexibleDates: false,
     },
   });
 
@@ -604,6 +616,8 @@ export function HeroTripPlanner() {
   }, []);
 
   const travelDates = watch("travelDates");
+  const datesAreFlexible = watch("flexibleDates");
+  const requestedDays = watch("days");
   const interests = watch("interests");
   const travelers = watch("travelers");
   const tourType = watch("tourType");
@@ -624,6 +638,7 @@ export function HeroTripPlanner() {
 
   const updateDates = (arrival: string, departure: string) => {
     markStarted();
+    setValue("flexibleDates", false);
     setArrivalDate(arrival);
     setDepartureDate(departure);
     if (!arrival || !departure) {
@@ -638,6 +653,29 @@ export function HeroTripPlanner() {
     if (nextLength.days) setValue("days", nextLength.days);
     setValue("travelDates", nextDates);
     clearErrors(["travelDates", "days"]);
+  };
+
+  const chooseFlexibleDuration = (days: number) => {
+    markStarted();
+    setArrivalDate("");
+    setDepartureDate("");
+    setValue("flexibleDates", true);
+    setValue("days", days);
+    setValue("travelDates", flexibleTravelDates(days));
+    clearErrors(["travelDates", "days"]);
+    trackEvent("planner_step_view", {
+      step_number: 1,
+      step_name: "flexible_dates",
+    });
+  };
+
+  const chooseExactDates = () => {
+    markStarted();
+    setValue("flexibleDates", false);
+    setValue("travelDates", undefined as never);
+    setValue("days", undefined as never);
+    setArrivalDate("");
+    setDepartureDate("");
   };
 
   // While a panel covers the form, keep keyboard and screen-reader focus out of it.
@@ -753,39 +791,10 @@ export function HeroTripPlanner() {
           />
           AI trip planner
         </p>
-        <ol
-          aria-label="Progress"
-          className="flex items-center gap-2 whitespace-nowrap text-xs font-medium text-muted-foreground"
-        >
-          {(["trip", "contact"] as const).map((id, index) => (
-            <li key={id} className="flex items-center gap-2">
-              {index > 0 && (
-                <span className="h-px w-4 bg-border" aria-hidden="true" />
-              )}
-              <span
-                aria-current={step === id ? "step" : undefined}
-                className={cn(
-                  "flex items-center gap-1.5",
-                  step === id && "text-foreground",
-                )}
-              >
-                <span
-                  className={cn(
-                    "flex h-5 w-5 items-center justify-center rounded-full text-[11px]",
-                    step === id
-                      ? "bg-foreground text-background"
-                      : "bg-muted text-muted-foreground",
-                  )}
-                >
-                  {index + 1}
-                </span>
-                <span className="hidden sm:inline">
-                  {id === "trip" ? "Your trip" : "Get plan"}
-                </span>
-              </span>
-            </li>
-          ))}
-        </ol>
+        <p className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+          <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+          {step === "trip" ? "Free · no sign-up" : "Contact is optional"}
+        </p>
       </div>
 
       <div className="px-5 py-6 sm:px-7">
@@ -809,7 +818,7 @@ export function HeroTripPlanner() {
               noValidate
               onSubmit={(event) => {
                 event.preventDefault();
-                void handleContinue();
+                void handleGenerate();
               }}
               initial={{ opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
@@ -822,9 +831,65 @@ export function HeroTripPlanner() {
                   <legend className={cn(fieldLabelClass, "mb-2")}>
                     Travel dates
                   </legend>
-                  <ConfigProvider theme={datePickerTheme}>
-                    <div className="grid grid-cols-2 gap-2">
-                      <div className="relative">
+                  <div
+                    className="grid grid-cols-2 gap-1 rounded-xl bg-muted p-1"
+                    role="group"
+                    aria-label="Travel date flexibility"
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={!datesAreFlexible}
+                      onClick={() => {
+                        if (datesAreFlexible) chooseExactDates();
+                      }}
+                      className={cn(
+                        "h-10 rounded-lg text-sm font-medium transition",
+                        !datesAreFlexible
+                          ? "bg-card text-foreground shadow-sm ring-1 ring-border"
+                          : "text-muted-foreground hover:text-foreground",
+                      )}
+                    >
+                      Exact dates
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={Boolean(datesAreFlexible)}
+                      onClick={() => chooseFlexibleDuration(requestedDays || 7)}
+                      className={cn(
+                        "h-10 rounded-lg text-sm font-medium transition",
+                        datesAreFlexible
+                          ? "bg-card text-foreground shadow-sm ring-1 ring-border"
+                          : "text-muted-foreground hover:text-foreground",
+                      )}
+                    >
+                      I&apos;m flexible
+                    </button>
+                  </div>
+                  {datesAreFlexible ? (
+                    <div className="space-y-2 rounded-2xl border border-border bg-muted/45 p-4">
+                      <p className="text-sm font-medium text-foreground">
+                        How long would you like to stay?
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {[3, 5, 7, 10, 14].map((days) => (
+                          <Pill
+                            key={days}
+                            selected={requestedDays === days}
+                            onClick={() => chooseFlexibleDuration(days)}
+                          >
+                            {days} days
+                          </Pill>
+                        ))}
+                      </div>
+                      <p className="text-xs leading-5 text-muted-foreground">
+                        We&apos;ll use a sample travel window for routing. You
+                        can change the dates later.
+                      </p>
+                    </div>
+                  ) : (
+                    <ConfigProvider theme={datePickerTheme}>
+                      <div className="grid grid-cols-2 gap-2">
+                        <div className="relative">
                         <span className={dateLabelClass}>Arrive</span>
                         <DatePicker
                           {...datePickerProps}
@@ -850,8 +915,8 @@ export function HeroTripPlanner() {
                             }
                           }}
                         />
-                      </div>
-                      <div className="relative">
+                        </div>
+                        <div className="relative">
                         <span className={dateLabelClass}>Leave</span>
                         <DatePicker
                           {...datePickerProps}
@@ -879,9 +944,10 @@ export function HeroTripPlanner() {
                             )
                           }
                         />
+                        </div>
                       </div>
-                    </div>
-                  </ConfigProvider>
+                    </ConfigProvider>
+                  )}
                   {tripLength.days && !tooLong && (
                     <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
                       <CalendarDays className="h-4 w-4" aria-hidden="true" />
@@ -932,7 +998,7 @@ export function HeroTripPlanner() {
                   <legend className={cn(fieldLabelClass, "mb-2")}>
                     What do you love?{" "}
                     <span className="font-normal normal-case tracking-normal">
-                      · up to {MAX_INTERESTS}
+                      · optional, up to {MAX_INTERESTS}
                     </span>
                   </legend>
                   <div className="flex flex-wrap gap-2">
@@ -971,27 +1037,6 @@ export function HeroTripPlanner() {
                   <ErrorText>{errors.interests?.message}</ErrorText>
                 </fieldset>
 
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="space-y-2">
-                    <p className={fieldLabelClass}>Budget</p>
-                    <Segmented
-                      label="Budget"
-                      options={budgetOptions}
-                      value={watch("budget")}
-                      onChange={(value) => setValue("budget", value)}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <p className={fieldLabelClass}>Pace</p>
-                    <Segmented
-                      label="Travel pace"
-                      options={travelStyleOptions}
-                      value={watch("travelStyle")}
-                      onChange={(value) => setValue("travelStyle", value)}
-                    />
-                  </div>
-                </div>
-
                 <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
                   <button
                     ref={notesTriggerRef}
@@ -1004,7 +1049,7 @@ export function HeroTripPlanner() {
                     ) : (
                       <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                     )}
-                    {hasNotes ? "Edit note" : "Add a note"}
+                    {hasNotes ? "Edit preferences" : "Budget, pace & note"}
                   </button>
                   <button
                     ref={advancedTriggerRef}
@@ -1023,34 +1068,62 @@ export function HeroTripPlanner() {
                 </div>
 
                 <button type="submit" className={primaryButtonClass}>
-                  Continue
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  Generate free itinerary
                 </button>
-                <p className="-mt-2 text-center text-xs text-muted-foreground">
-                  Free · No sign-up · Ready in under a minute
-                </p>
+                <button
+                  type="button"
+                  onClick={() => void handleContinue()}
+                  className="-mt-2 text-center text-sm font-medium text-secondary-gold underline-offset-4 hover:underline"
+                >
+                  Add email or WhatsApp first (optional)
+                </button>
               </div>
 
               <AnimatePresence>
                 {panel === "notes" && (
                   <PlannerPanel
                     key="notes"
-                    title="Add a note"
-                    description="Anything our planner should know about your trip."
+                    title="Trip preferences"
+                    description="Optional details that help us fine-tune your route."
                     onClose={() => void closePanel()}
                   >
-                    <label htmlFor="planner-notes-input" className="sr-only">
-                      Notes for your trip
-                    </label>
-                    <textarea
-                      id="planner-notes-input"
-                      data-autofocus
-                      {...register("tourDescription")}
-                      rows={6}
-                      maxLength={1000}
-                      placeholder="E.g. traveling with kids, want to avoid long drives, love hidden cafes…"
-                      className={cn(inputClass, "h-auto resize-none py-3")}
-                    />
+                    <div className="space-y-5">
+                      <div className="space-y-2" data-autofocus tabIndex={-1}>
+                        <p className={fieldLabelClass}>Budget</p>
+                        <Segmented
+                          label="Budget"
+                          options={budgetOptions}
+                          value={watch("budget")}
+                          onChange={(value) => setValue("budget", value)}
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <p className={fieldLabelClass}>Pace</p>
+                        <Segmented
+                          label="Travel pace"
+                          options={travelStyleOptions}
+                          value={watch("travelStyle")}
+                          onChange={(value) => setValue("travelStyle", value)}
+                        />
+                      </div>
+                      <label
+                        htmlFor="planner-notes-input"
+                        className="block space-y-1.5"
+                      >
+                        <span className="text-sm font-medium text-foreground">
+                          Anything else?
+                        </span>
+                        <textarea
+                          id="planner-notes-input"
+                          {...register("tourDescription")}
+                          rows={5}
+                          maxLength={1000}
+                          placeholder="E.g. traveling with kids, want to avoid long drives, love hidden cafes…"
+                          className={cn(inputClass, "h-auto resize-none py-3")}
+                        />
+                      </label>
+                    </div>
                   </PlannerPanel>
                 )}
 
@@ -1149,8 +1222,9 @@ export function HeroTripPlanner() {
               <div className="flex items-start justify-between gap-3 rounded-2xl bg-muted px-4 py-3">
                 <div className="space-y-0.5 text-sm">
                   <p className="font-semibold text-foreground">
-                    {dayjs(arrivalDate).format("MMM D")} –{" "}
-                    {dayjs(departureDate).format("MMM D")}
+                    {datesAreFlexible
+                      ? "Flexible dates"
+                      : `${dayjs(arrivalDate).format("MMM D")} – ${dayjs(departureDate).format("MMM D")}`}
                     {tripLength.days ? ` · ${tripLength.days} days` : ""}
                   </p>
                   <p className="text-muted-foreground">
@@ -1169,25 +1243,27 @@ export function HeroTripPlanner() {
 
               <div className="space-y-1">
                 <h3 className="font-serif text-2xl font-semibold text-foreground">
-                  Where should we send your plan?
+                  Save a copy, if you want
                 </h3>
                 <p className="text-sm text-muted-foreground">
-                  Your itinerary opens right after this. We use your contact
-                  only to help with your trip.
+                  Both fields are optional. You can generate the full itinerary
+                  without sharing contact details.
                 </p>
               </div>
 
               <div className="space-y-4">
                 <label className="block space-y-1.5">
                   <span className="block text-sm font-medium text-foreground">
-                    Email
+                    Email{" "}
+                    <span className="font-normal text-muted-foreground">
+                      · optional
+                    </span>
                   </span>
                   <input
                     type="email"
                     autoComplete="email"
                     inputMode="email"
                     placeholder="you@example.com"
-                    aria-required="true"
                     aria-invalid={!!errors.email}
                     className={inputClass}
                     {...register("email")}
@@ -1198,7 +1274,7 @@ export function HeroTripPlanner() {
                   <span className="block text-sm font-medium text-foreground">
                     WhatsApp{" "}
                     <span className="font-normal text-muted-foreground">
-                      · recommended, fastest replies from our local team
+                      · optional, fastest replies from our local team
                     </span>
                   </span>
                   <input
@@ -1219,7 +1295,7 @@ export function HeroTripPlanner() {
               <div className="space-y-3">
                 <button type="submit" className={primaryButtonClass}>
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
-                  Generate my itinerary
+                  Generate free itinerary
                 </button>
                 <div className="flex items-center justify-between">
                   <button

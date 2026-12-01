@@ -37,7 +37,7 @@ export function TourPricing({ tour }: TourPricingProps) {
   return (
     <section id="pricing" className="scroll-mt-24 space-y-5">
       <div>
-        <p className="text-sm font-semibold uppercase tracking-wide text-amber-700">
+        <p className="text-sm font-semibold uppercase tracking-wide text-trust">
           Pricing
         </p>
         <h2 className="mt-1 text-2xl font-semibold tracking-tight">
@@ -88,7 +88,7 @@ export function TourPricing({ tour }: TourPricingProps) {
         ) : null}
 
         <div className="flex gap-2 border-t bg-muted/60 px-5 py-4 text-xs leading-5 text-muted-foreground">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-trust" aria-hidden="true" />
           <p>
             Prices can depend on private group size, traveler age group, selected
             pickup, and route adjustments before confirmation.

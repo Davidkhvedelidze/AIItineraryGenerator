@@ -27,6 +27,10 @@ export function BookThisTripCta({ shortId, pageUrl, placement }: BookThisTripCta
   async function requestQuote() {
     setStatus("sending");
     setError(null);
+    trackEvent("booking_request_start", {
+      lead_type: "itinerary_quote",
+      placement,
+    });
     try {
       const response = await fetch(`/api/itinerary/${encodeURIComponent(shortId)}/quote-request`, {
         method: "POST",
@@ -37,6 +41,10 @@ export function BookThisTripCta({ shortId, pageUrl, placement }: BookThisTripCta
       trackEvent("generate_lead", { lead_type: "itinerary_quote", placement });
     } catch (caught) {
       setStatus("error");
+      trackEvent("booking_request_error", {
+        lead_type: "itinerary_quote",
+        placement,
+      });
       setError(
         caught instanceof Error
           ? caught.message

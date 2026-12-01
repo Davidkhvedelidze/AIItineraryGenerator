@@ -58,13 +58,13 @@ function TripPlannerPlaceholder({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xl shadow-yellow-900/10"
+          className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xl shadow-foreground/10"
         >
           <div className="grid gap-0 lg:grid-cols-[0.78fr_1fr]">
-            <div className="relative overflow-hidden bg-primary p-6 text-stone-950 md:p-8">
-              <div className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/25 px-3 py-1 text-sm font-semibold text-stone-950">
+            <div className="relative overflow-hidden bg-primary p-6 text-primary-foreground md:p-8">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-sm font-semibold text-primary-foreground">
                 <Sparkles
-                  className="h-4 w-4 text-amber-800"
+                  className="h-4 w-4 text-primary-soft"
                   aria-hidden="true"
                 />
                 The itinerary builder, live
@@ -72,7 +72,7 @@ function TripPlannerPlaceholder({
               <h2 className="mt-4 max-w-xl font-serif text-4xl font-semibold leading-tight tracking-normal sm:text-5xl">
                 This is the AI that plans your Georgia trip.
               </h2>
-              <p className="mt-4 max-w-xl text-sm leading-7 text-stone-950 sm:text-base">
+              <p className="mt-4 max-w-xl text-sm leading-7 text-primary-foreground/85 sm:text-base">
                 Share your dates, interests, group size, travel pace, pickup,
                 and route preferences. It drafts a realistic day-by-day route in
                 seconds, one you can still refine with local support.
@@ -92,7 +92,7 @@ function TripPlannerPlaceholder({
                 <RouteSignature className="mt-2 h-28 w-full" dark={false} />
               </div>
 
-              <div className="mt-4 rounded-2xl border border-black/15 bg-white/25 p-4 text-sm leading-6 text-stone-950">
+              <div className="mt-4 rounded-2xl border border-white/25 bg-white/10 p-4 text-sm leading-6 text-primary-foreground">
                 Free itinerary preview first. Booking support is optional after
                 you review the plan.
               </div>
@@ -107,7 +107,7 @@ function TripPlannerPlaceholder({
                       key={item.title}
                       className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4"
                     >
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-100 text-amber-800">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-trust-soft text-trust">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
                       <p className="mt-4 text-sm font-semibold text-foreground">

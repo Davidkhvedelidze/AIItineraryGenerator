@@ -6,7 +6,7 @@ import { trackEvent } from "@/lib/analytics";
 
 type Props = Omit<ComponentProps<typeof Link>, "href" | "onClick" | "onAuxClick"> & {
   tourSlug: string;
-  clickLocation: "tour_card" | "itinerary_recommendation";
+  clickLocation: "tour_card" | "itinerary_recommendation" | "blog_recommendation";
 };
 
 export function TourLink({ tourSlug, clickLocation, ...props }: Props) {

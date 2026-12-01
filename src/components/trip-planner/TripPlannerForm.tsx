@@ -126,16 +126,16 @@ export function TripPlannerForm({ isLoading, onSubmit }: TripPlannerFormProps) {
 
   return (
     <>
-      <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-xl shadow-yellow-900/10 md:p-6">
+      <div className="rounded-2xl border border-border bg-card p-4 shadow-xl shadow-foreground/10 md:p-6">
         <ConfigProvider
           theme={{
             token: {
               borderRadius: 16,
-              colorPrimary: "#F5B700",
-              colorPrimaryHover: "#D99A00",
-              colorSuccess: "#B45309",
-              colorInfo: "#D99A00",
-              colorBorder: "#d8cdbb",
+              colorPrimary: "#e0ad24",
+              colorPrimaryHover: "#d49a16",
+              colorSuccess: "#1f4d3a",
+              colorInfo: "#315c73",
+              colorBorder: "#d7dccf",
               controlHeightLG: 46,
               fontFamily: "inherit",
             },

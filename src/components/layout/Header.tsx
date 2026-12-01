@@ -1,6 +1,7 @@
 "use client";
 
 import { WhatsAppLink } from "@/components/analytics/WhatsAppLink";
+import { TrackedPlannerLink } from "@/components/analytics/TrackedPlannerLink";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -39,12 +40,16 @@ const whatsappUrl = buildWhatsAppUrl();
 export function Header() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const [menuPathname, setMenuPathname] = useState(pathname);
 
-  // Close the mobile menu on navigation and Escape; lock page scroll while it's open.
-  useEffect(() => {
+  // Close the mobile menu on navigation (state adjusted during render, not in an effect,
+  // to avoid an extra render pass: https://react.dev/learn/you-might-not-need-an-effect).
+  if (menuPathname !== pathname) {
+    setMenuPathname(pathname);
     setIsOpen(false);
-  }, [pathname]);
+  }
 
+  // Close on Escape; lock page scroll while it's open.
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -66,14 +71,14 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-stone-200/80 bg-background/90 shadow-sm backdrop-blur-xl supports-[backdrop-filter]:bg-background/80">
+    <header className="sticky top-0 z-50 border-b border-border/90 bg-background shadow-sm backdrop-blur-xl supports-[backdrop-filter]:bg-background/82">
       <div className="container flex h-[var(--header-height)] items-center justify-between gap-4">
         <Link
           href="/"
           className="group inline-flex items-center gap-3 rounded-full pr-2 transition-opacity hover:opacity-90"
           aria-label="TripMate Georgia home"
         >
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white ring-1 ring-stone-200 transition-transform group-hover:scale-105">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-card ring-1 ring-border transition-transform group-hover:scale-105">
             <Image
               src={Logo}
               alt="TripMate Georgia"
@@ -108,24 +113,26 @@ export function Header() {
                     "whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors lg:px-4",
                     active
                       ? "bg-primary-soft text-foreground"
-                      : "text-stone-700 hover:bg-primary-soft hover:text-foreground",
+                      : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
                   )}
                 >
                   {link.label}
                 </Link>
               );
             })}
-            <Link
+            <TrackedPlannerLink
               href={plannerHref}
+              clickLocation="header"
               className="whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-primary-soft lg:hidden"
             >
               Build itinerary
-            </Link>
+            </TrackedPlannerLink>
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link
+            <TrackedPlannerLink
               href={plannerHref}
+              clickLocation="header"
               className={cn(
                 buttonVariants({ size: "sm" }),
                 "hidden gap-2 rounded-full bg-foreground px-4 text-background shadow-sm transition-all hover:-translate-y-0.5 hover:bg-foreground/90 lg:inline-flex",
@@ -133,7 +140,7 @@ export function Header() {
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               Build itinerary
-            </Link>
+            </TrackedPlannerLink>
             <WhatsAppLink
               clickLocation="header"
               href={whatsappUrl}
@@ -151,7 +158,7 @@ export function Header() {
 
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-700 shadow-sm transition-colors hover:bg-stone-50 md:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm transition-colors hover:bg-accent md:hidden"
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
               onClick={() => setIsOpen((value) => !value)}
@@ -167,7 +174,7 @@ export function Header() {
       </div>
 
       {isOpen ? (
-        <div className="border-t border-stone-200/80 bg-background/95 px-4 py-3 shadow-lg backdrop-blur-xl md:hidden">
+        <div className="border-t border-border/90 bg-background/95 px-4 py-3 shadow-lg backdrop-blur-xl md:hidden">
           <nav className="container grid gap-2" aria-label="Mobile navigation">
             {navLinks.map((link) => {
               const active = isActive(link.href);
@@ -182,21 +189,22 @@ export function Header() {
                     "rounded-2xl px-4 py-3 text-sm font-semibold transition-colors",
                     active
                       ? "bg-primary-soft text-foreground"
-                      : "text-stone-700 hover:bg-white hover:text-foreground",
+                      : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
                   )}
                 >
                   {link.label}
                 </Link>
               );
             })}
-            <Link
+            <TrackedPlannerLink
               href={plannerHref}
+              clickLocation="header"
               onClick={() => setIsOpen(false)}
               className="mt-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-foreground px-4 py-3 text-sm font-semibold text-background"
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               Build itinerary
-            </Link>
+            </TrackedPlannerLink>
           </nav>
         </div>
       ) : null}

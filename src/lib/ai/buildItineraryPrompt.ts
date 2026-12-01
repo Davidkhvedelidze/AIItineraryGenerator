@@ -36,6 +36,11 @@ function buildTourTypeRules(formData: TripFormData): string {
 function buildTravelDateLines(formData: TripFormData): string {
   const [arrivalDateTime, departureDateTime] = formData.travelDates;
 
+  if (formData.flexibleDates) {
+    return `- Travel dates: flexible (${formData.days} days; the dates below are planning placeholders, not confirmed bookings)
+- Planning window: ${arrivalDateTime.slice(0, 10)} to ${departureDateTime.slice(0, 10)}`;
+  }
+
   // Placeholder times would otherwise be read as real flight times (e.g. "06:00Z" as a dawn arrival).
   if (formData.flightTimesUnknown) {
     return `- Arrival date: ${arrivalDateTime.slice(0, 10)} (flight time not provided: assume a midday arrival)

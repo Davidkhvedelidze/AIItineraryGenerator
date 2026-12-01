@@ -47,21 +47,21 @@ function OwnTourCard({ tour }: { tour: TourListItem; dayRegion: string }) {
         />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-amber-800">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-trust">
           Recommended experience
         </p>
         <p className="mt-0.5 md:truncate font-serif text-[14px] lg:text-lg flex-wrap w-full font-semibold text-foreground">
           {tour.title}
         </p>
         {price ? (
-          <p className="mt-0.5  text-[12px] lg:text-sm font-semibold text-amber-800">
+          <p className="mt-0.5  text-[12px] lg:text-sm font-semibold text-trust">
             {price.label === "Price from" ? "From " : ""}
             {price.value}
           </p>
         ) : null}
       </div>
       <ArrowRight
-        className="h-5 w-5 shrink-0 text-amber-700 transition group-hover:translate-x-0.5"
+        className="h-5 w-5 shrink-0 text-trust transition group-hover:translate-x-0.5"
         aria-hidden="true"
       />
     </TourLink>

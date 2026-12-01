@@ -13,10 +13,8 @@ const quoteRateLimit = {
  * "Get my price" on an itinerary page. The traveler's contact details are read from the
  * stored request on the server and only emailed to the team, never returned to the client.
  */
-export async function POST(
-  _request: Request,
-  { params }: { params: { shortId: string } },
-) {
+export async function POST(_request: Request, props: { params: Promise<{ shortId: string }> }) {
+  const params = await props.params;
   const shortId = params.shortId?.trim();
 
   if (!shortId) {

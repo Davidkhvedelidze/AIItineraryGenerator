@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { InvalidJsonBodyError, RequestBodyTooLargeError, readJsonBody } from "@/lib/api/readJsonBody";
 import { checkRateLimit, checkSupabaseRateLimit, getClientIp } from "@/lib/rateLimit";
 import { createTourBookingRequest } from "@/lib/supabase/tourBookingRequests";
 import { trySendLeadNotification } from "@/lib/email/sendLeadNotification";
@@ -44,7 +45,7 @@ const bookingRateLimit = {
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
+    const body = await readJsonBody(request);
     const payload = tourBookingRequestSchema.parse(body);
 
     const contactKey = (payload.email || payload.whatsapp || "").toLowerCase();
@@ -103,6 +104,14 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true, requestId: saved.requestId });
   } catch (error) {
+    if (error instanceof RequestBodyTooLargeError) {
+      return NextResponse.json({ error: "Request too large." }, { status: 413 });
+    }
+
+    if (error instanceof InvalidJsonBodyError) {
+      return NextResponse.json({ error: "Invalid booking request." }, { status: 400 });
+    }
+
     if (error instanceof z.ZodError) {
       return NextResponse.json(
         { error: error.errors[0]?.message || "Invalid booking request." },

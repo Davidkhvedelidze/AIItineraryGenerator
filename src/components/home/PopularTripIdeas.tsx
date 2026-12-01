@@ -4,6 +4,7 @@ import { ArrowRight, Compass, MapPin } from "lucide-react";
 import { popularTripIdeas } from "@/constants/popular-trip-ideas";
 import { cn } from "@/lib/utils";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { TrackedPlannerLink } from "@/components/analytics/TrackedPlannerLink";
 
 const defaultImage = {
   src: "https://pohcdn.com/sites/default/files/styles/node__blog_post__bp_banner/public/hero_banner/Tbilisi-old-town-2.jpg",
@@ -42,7 +43,7 @@ export function PopularTripIdeas() {
       <div className="container space-y-8">
         <ScrollReveal className="grid gap-5 lg:grid-cols-[0.72fr_1fr] lg:items-end">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-amber-700">
+            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-trust">
               Georgia route collection
             </p>
             <h2
@@ -70,7 +71,7 @@ export function PopularTripIdeas() {
               <article
                 key={idea.slug}
                 className={cn(
-                  "group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-yellow-900/10",
+                  "group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-foreground/10",
                   isFeatured &&
                     "lg:col-span-2 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.82fr)]",
                 )}
@@ -100,7 +101,7 @@ export function PopularTripIdeas() {
                 </Link>
 
                 <div className="flex h-full flex-col p-5 sm:p-6">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-amber-700">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-trust">
                     <Compass className="h-4 w-4" aria-hidden="true" />
                     Trip idea
                   </div>
@@ -112,7 +113,7 @@ export function PopularTripIdeas() {
                   >
                     <Link
                       href={`/trip-ideas/${idea.slug}`}
-                      className="hover:text-amber-700"
+                      className="hover:text-trust"
                     >
                       {idea.title}
                     </Link>
@@ -129,7 +130,7 @@ export function PopularTripIdeas() {
                           className="inline-flex items-center gap-1 rounded-full bg-primary-soft px-2.5 py-1 text-xs font-semibold text-foreground ring-1 ring-primary/20"
                         >
                           <MapPin
-                            className="h-3 w-3 text-amber-700"
+                            className="h-3 w-3 text-trust"
                             aria-hidden="true"
                           />
                           {region}
@@ -158,14 +159,15 @@ export function PopularTripIdeas() {
                     >
                       View idea
                     </Link>
-                    <Link
+                    <TrackedPlannerLink
                       href="/#trip-planner"
+                      clickLocation="trip_idea"
                       className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:bg-primary-hover"
                       aria-label={`Plan a similar trip to ${idea.title}`}
                     >
                       Plan similar trip
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
+                    </TrackedPlannerLink>
                   </div>
                 </div>
               </article>

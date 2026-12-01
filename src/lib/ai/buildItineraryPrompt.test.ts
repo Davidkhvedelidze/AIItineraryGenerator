@@ -45,4 +45,16 @@ describe("buildItineraryPrompt date ordering", () => {
     expect(prompt).not.toContain("T10:00:00");
     expect(prompt).not.toContain("T18:00:00");
   });
+
+  it("marks planning dates as placeholders when the traveler is flexible", () => {
+    const prompt = buildItineraryPrompt({
+      ...formData,
+      flexibleDates: true,
+      flightTimesUnknown: true,
+    });
+
+    expect(prompt).toContain("Travel dates: flexible (5 days");
+    expect(prompt).toContain("not confirmed bookings");
+    expect(prompt).toContain("Planning window: 2026-08-01 to 2026-08-06");
+  });
 });

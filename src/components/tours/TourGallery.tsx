@@ -53,7 +53,7 @@ export function TourGallery({ mainImage, images, title }: TourGalleryProps) {
     >
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-amber-700">
+          <p className="text-sm font-semibold uppercase tracking-wide text-trust">
             Visual preview
           </p>
           <h2
@@ -83,8 +83,8 @@ export function TourGallery({ mainImage, images, title }: TourGalleryProps) {
               aria-label={`Open image ${index + 1} of ${gallery.length}`}
               className={
                 index === 0
-                  ? "overflow-hidden rounded-2xl border bg-muted shadow-sm sm:col-span-2 lg:row-span-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
-                  : "overflow-hidden rounded-2xl border bg-muted shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
+                  ? "overflow-hidden rounded-2xl border bg-muted shadow-sm sm:col-span-2 lg:row-span-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-trust"
+                  : "overflow-hidden rounded-2xl border bg-muted shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-trust"
               }
             >
               <Image
