@@ -1,22 +1,79 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { BlogCTA } from "@/components/blog/BlogCTA";
 import { BlogExplorer } from "@/components/blog/BlogExplorer";
 import { BlogMosaic, BlogTile } from "@/components/blog/BlogMosaic";
+import { BlogPagination } from "@/components/blog/BlogPagination";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { getAllBlogPosts } from "@/lib/blog";
+import { getBlogPostsPage } from "@/lib/blog";
 import styles from "@/components/blog/blog.module.css";
 
-export const metadata: Metadata = {
-  title: "Georgia Travel Blog — TripMate Georgia",
-  description:
-    "Read practical Georgia travel guides, itinerary tips, wine tour advice, Kazbegi route notes, and month-by-month planning tips.",
-  alternates: { canonical: "/blog" },
+const BLOG_POSTS_PER_PAGE = 16;
+const FEATURED_POSTS_COUNT = 7;
+
+type BlogPageProps = {
+  searchParams: Promise<{ page?: string | string[] }>;
 };
 
-export default async function BlogPage() {
-  const posts = await getAllBlogPosts();
+function parsePageNumber(value: string | string[] | undefined) {
+  const pageValue = Array.isArray(value) ? value[0] : value;
+
+  if (!pageValue) {
+    return 1;
+  }
+
+  if (!/^\d+$/.test(pageValue)) {
+    return null;
+  }
+
+  const page = Number(pageValue);
+  return Number.isSafeInteger(page) && page > 0 ? page : null;
+}
+
+export async function generateMetadata({
+  searchParams,
+}: BlogPageProps): Promise<Metadata> {
+  const { page } = await searchParams;
+  const currentPage = parsePageNumber(page) ?? 1;
+  const isFirstPage = currentPage === 1;
+
+  return {
+    title: isFirstPage
+      ? "Georgia Travel Blog"
+      : `Georgia Travel Blog — Page ${currentPage}`,
+    description:
+      "Read practical Georgia travel guides, itinerary tips, wine tour advice, Kazbegi route notes, and month-by-month planning tips.",
+    alternates: {
+      canonical: isFirstPage ? "/blog" : `/blog?page=${currentPage}`,
+    },
+  };
+}
+
+export default async function BlogPage({ searchParams }: BlogPageProps) {
+  const { page } = await searchParams;
+  const currentPage = parsePageNumber(page);
+
+  if (!currentPage) {
+    notFound();
+  }
+
+  const { posts, total } = await getBlogPostsPage(
+    currentPage,
+    BLOG_POSTS_PER_PAGE,
+  );
+  const totalPages = Math.max(1, Math.ceil(total / BLOG_POSTS_PER_PAGE));
+
+  if (currentPage > totalPages) {
+    notFound();
+  }
+
+  const featuredPosts =
+    currentPage === 1 ? posts.slice(0, FEATURED_POSTS_COUNT) : [];
+  const guidePosts =
+    currentPage === 1 ? posts.slice(FEATURED_POSTS_COUNT) : posts;
+
   return (
     <div className="flex min-h-dvh flex-col">
       <Header />
@@ -32,6 +89,11 @@ export default async function BlogPage() {
               <h1 className="text-4xl font-bold uppercase leading-[1.05] tracking-wide sm:text-5xl">
                 Georgia Travel Blog
               </h1>
+              {currentPage > 1 ? (
+                <p className={`mt-3 text-sm font-semibold ${styles.accent}`}>
+                  Page {currentPage} of {totalPages}
+                </p>
+              ) : null}
             </div>
             <p
               className={`max-w-sm text-base leading-7 md:text-right ${styles.muted}`}
@@ -42,25 +104,31 @@ export default async function BlogPage() {
           </header>
           {posts.length ? (
             <>
-              <BlogMosaic posts={posts.slice(0, 7)} />
-              <div className="mt-14 sm:mt-20">
-                <BlogExplorer
-                  items={posts.map((post) => ({
-                    id: post._id || post.slug,
-                    category: post.category?.trim() || "",
-                    searchText: [
-                      post.title,
-                      post.excerpt,
-                      post.category,
-                      ...(post.tags || []),
-                    ]
-                      .filter(Boolean)
-                      .join(" ")
-                      .toLocaleLowerCase(),
-                    card: <BlogTile post={post} />,
-                  }))}
-                />
-              </div>
+              {featuredPosts.length ? <BlogMosaic posts={featuredPosts} /> : null}
+              {guidePosts.length ? (
+                <div className={currentPage === 1 ? "mt-14 sm:mt-20" : ""}>
+                  <BlogExplorer
+                    items={guidePosts.map((post) => ({
+                      id: post._id || post.slug,
+                      category: post.category?.trim() || "",
+                      searchText: [
+                        post.title,
+                        post.excerpt,
+                        post.category,
+                        ...(post.tags || []),
+                      ]
+                        .filter(Boolean)
+                        .join(" ")
+                        .toLocaleLowerCase(),
+                      card: <BlogTile post={post} />,
+                    }))}
+                  />
+                </div>
+              ) : null}
+              <BlogPagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+              />
             </>
           ) : (
             <section
