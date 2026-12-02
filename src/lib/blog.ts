@@ -1,6 +1,11 @@
 import type { BlogPost, BlogPostListItem } from "@/types/sanity-blog";
 import { MissingSanityProjectIdError, assertSanityProjectId, sanityClient } from "@/lib/sanity/client";
-import { blogPostBySlugQuery, blogPostSlugsQuery, blogPostsQuery } from "@/lib/sanity/queries";
+import {
+  blogPostBySlugQuery,
+  blogPostSlugsQuery,
+  blogPostsPageQuery,
+  blogPostsQuery,
+} from "@/lib/sanity/queries";
 
 type BlogPostSlug = {
   slug: string;
@@ -21,6 +26,36 @@ export async function getAllBlogPosts(): Promise<BlogPostListItem[]> {
 
     console.error("Failed to fetch Sanity blog posts:", error);
     return [];
+  }
+}
+
+type BlogPostsPage = {
+  posts: BlogPostListItem[];
+  total: number;
+};
+
+export async function getBlogPostsPage(
+  page: number,
+  pageSize: number,
+): Promise<BlogPostsPage> {
+  try {
+    assertSanityProjectId();
+
+    const start = (page - 1) * pageSize;
+    const end = start + pageSize;
+
+    return await sanityClient.fetch<BlogPostsPage>(
+      blogPostsPageQuery,
+      { start, end },
+      sanityFetchOptions,
+    );
+  } catch (error) {
+    if (error instanceof MissingSanityProjectIdError) {
+      throw error;
+    }
+
+    console.error("Failed to fetch paginated Sanity blog posts:", error);
+    return { posts: [], total: 0 };
   }
 }
 

@@ -26,6 +26,16 @@ export const blogPostsQuery = groq`
   }
 `;
 
+export const blogPostsPageQuery = groq`
+  {
+    "posts": *[_type == "blogPost" && defined(slug.current)]
+      | order(coalesce(publishedAt, _createdAt) desc)[$start...$end] {
+        ${blogPostListFields}
+      },
+    "total": count(*[_type == "blogPost" && defined(slug.current)])
+  }
+`;
+
 export const blogPostBySlugQuery = groq`
   *[_type == "blogPost" && defined(slug.current) && slug.current == $slug][0] {
     ${blogPostListFields},
