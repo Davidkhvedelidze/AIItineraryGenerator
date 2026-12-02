@@ -13,6 +13,7 @@ export type AnalyticsEventName =
   | "whatsapp_click"
   | "tour_click"
   | "booking_email_click"
+  | "booking_request_form_open"
   | "booking_request_start"
   | "booking_request_error"
   | "itinerary_pdf_download_click"

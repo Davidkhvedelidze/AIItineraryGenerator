@@ -217,6 +217,35 @@ export async function getItineraryRequestByShortId(
   return rows[0] ?? null;
 }
 
+/** Saves contact details added from the itinerary quote CTA without exposing them publicly. */
+export async function updateItineraryContact(
+  shortId: string,
+  formData: TripFormData,
+): Promise<void> {
+  const config = getSupabaseConfig();
+
+  if (!config) return;
+
+  const response = await fetch(
+    `${config.restUrl}?short_id=eq.${encodeURIComponent(shortId)}&status=eq.success`,
+    {
+      method: "PATCH",
+      headers: getSupabaseHeaders(config.serviceRoleKey),
+      body: JSON.stringify({
+        email: formData.email,
+        mobile_number: formData.mobileNumber?.trim() || null,
+        form_data: formData,
+        updated_at: new Date().toISOString(),
+      }),
+    },
+  );
+
+  if (!response.ok) {
+    const message = await parseSupabaseError(response);
+    throw new Error(`Unable to save itinerary contact: ${message}`);
+  }
+}
+
 type GallerySelectRow = {
   short_id: string;
   share_title: string | null;

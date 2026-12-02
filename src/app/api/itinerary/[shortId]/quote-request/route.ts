@@ -1,8 +1,22 @@
 import { NextResponse } from "next/server";
+import { z } from "zod";
 import { plannerLead, trySendLeadNotification } from "@/lib/email/sendLeadNotification";
 import { checkRateLimit, checkSupabaseRateLimit } from "@/lib/rateLimit";
 import { getSiteUrl } from "@/lib/site";
-import { getItineraryRequestByShortId } from "@/lib/supabase/itineraryRequests";
+import {
+  getItineraryRequestByShortId,
+  updateItineraryContact,
+} from "@/lib/supabase/itineraryRequests";
+
+const quoteContactSchema = z.object({
+  email: z.string().trim().email("Enter a valid email address.").or(z.literal("")).optional(),
+  mobileNumber: z
+    .string()
+    .trim()
+    .regex(/^\+?[0-9\s()-]{7,20}$/, "Enter a valid WhatsApp number.")
+    .or(z.literal(""))
+    .optional(),
+});
 
 const quoteRateLimit = {
   limit: 3,
@@ -10,15 +24,43 @@ const quoteRateLimit = {
 };
 
 /**
- * "Get my price" on an itinerary page. The traveler's contact details are read from the
- * stored request on the server and only emailed to the team, never returned to the client.
+ * "Get my price" on an itinerary page. Contact details come from the saved planner request
+ * or this CTA and are only saved server-side and emailed to the team.
  */
-export async function POST(_request: Request, props: { params: Promise<{ shortId: string }> }) {
+export async function POST(request: Request, props: { params: Promise<{ shortId: string }> }) {
   const params = await props.params;
   const shortId = params.shortId?.trim();
 
   if (!shortId) {
     return NextResponse.json({ error: "Missing itinerary id." }, { status: 400 });
+  }
+
+  const parsedContact = quoteContactSchema.safeParse(
+    await request.json().catch(() => ({})),
+  );
+
+  if (!parsedContact.success) {
+    return NextResponse.json(
+      { error: parsedContact.error.issues[0]?.message || "Check your contact details." },
+      { status: 400 },
+    );
+  }
+
+  const stored = await getItineraryRequestByShortId(shortId);
+
+  if (!stored || stored.status !== "success") {
+    return NextResponse.json({ error: "Itinerary not found." }, { status: 404 });
+  }
+
+  const email = parsedContact.data.email?.trim() || stored.form_data.email?.trim() || "";
+  const mobileNumber =
+    parsedContact.data.mobileNumber?.trim() || stored.form_data.mobileNumber?.trim() || "";
+
+  if (!email && !mobileNumber) {
+    return NextResponse.json(
+      { error: "Add your email or WhatsApp number so we can send your price." },
+      { status: 400 },
+    );
   }
 
   const rateLimitKey = `itinerary-quote:${shortId}`;
@@ -32,14 +74,16 @@ export async function POST(_request: Request, props: { params: Promise<{ shortId
     return NextResponse.json({ ok: true, duplicate: true });
   }
 
-  const stored = await getItineraryRequestByShortId(shortId);
+  const formData = { ...stored.form_data, email, mobileNumber };
 
-  if (!stored || stored.status !== "success") {
-    return NextResponse.json({ error: "Itinerary not found." }, { status: 404 });
+  try {
+    await updateItineraryContact(shortId, formData);
+  } catch (error) {
+    console.error("Unable to save itinerary quote contact; continuing with notification.", error);
   }
 
   const sent = await trySendLeadNotification(
-    plannerLead(stored.form_data, {
+    plannerLead(formData, {
       type: "itinerary_quote",
       tripTitle: stored.itinerary_result?.tripTitle,
       itineraryUrl: `${getSiteUrl()}/itinerary/${encodeURIComponent(shortId)}`,

@@ -97,6 +97,7 @@ export default async function ItineraryPage(props: ItineraryPageProps) {
       : buildOvernightStayPlan(days);
   const cost = cleanText(result.totalPrice) || cleanText(result.estimatedBudget);
   const suggestedShareTitle = generateShareTitle(formData.days, formData.interests, days);
+  const hasStoredContact = Boolean(formData.email?.trim() || formData.mobileNumber?.trim());
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -113,7 +114,12 @@ export default async function ItineraryPage(props: ItineraryPageProps) {
           costLabel={cleanText(result.totalPrice) ? "Total price" : "Estimated budget"}
         />
 
-        <BookThisTripCta shortId={params.id} pageUrl={pageUrl} placement="top" />
+        <BookThisTripCta
+          shortId={params.id}
+          pageUrl={pageUrl}
+          hasStoredContact={hasStoredContact}
+          placement="top"
+        />
 
         <div className="container flex justify-center py-6">
           <ShareToGalleryButton
@@ -155,7 +161,12 @@ export default async function ItineraryPage(props: ItineraryPageProps) {
 
         <BookingSuggestion text={result.bookingSuggestion} />
 
-        <BookThisTripCta shortId={params.id} pageUrl={pageUrl} placement="bottom" />
+        <BookThisTripCta
+          shortId={params.id}
+          pageUrl={pageUrl}
+          hasStoredContact={hasStoredContact}
+          placement="bottom"
+        />
       </main>
       <Footer />
     </div>
