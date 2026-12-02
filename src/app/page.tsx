@@ -6,8 +6,9 @@ import { ExampleItinerary } from "@/components/home/ExampleItinerary";
 import { HeroSection } from "@/components/home/HeroSection";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { PopularTripIdeas } from "@/components/home/PopularTripIdeas";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { getSiteUrl } from "@/lib/site";
-import { CONTACT_EMAIL, CONTACT_PHONE, WHATSAPP_PROFILE_URL } from "@/lib/contact";
+import { CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/contact";
 
 const siteUrl = getSiteUrl();
 
@@ -27,25 +28,47 @@ const structuredData = {
       "@type": "TravelAgency",
       "@id": `${siteUrl}/#organization`,
       name: "TripMate Georgia",
+      alternateName: "TripMate Georgia by Must See Georgia",
       url: siteUrl,
+      description:
+        "A Georgia travel planning service combining a free AI itinerary builder with local private tours, drivers, and direct trip support.",
       email: CONTACT_EMAIL,
       telephone: CONTACT_PHONE,
       logo: `${siteUrl}/logo.png`,
+      brand: {
+        "@type": "Brand",
+        name: "TripMate Georgia",
+      },
+      parentOrganization: {
+        "@type": "Organization",
+        name: "Must See Georgia",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "travel planning and booking support",
+        telephone: CONTACT_PHONE,
+        email: CONTACT_EMAIL,
+        availableLanguage: ["English", "Georgian"],
+      },
       areaServed: {
         "@type": "Country",
         name: "Georgia",
       },
-      sameAs: [
-        "https://www.viator.com/Tbilisi-tours/d22516-ttd",
-        WHATSAPP_PROFILE_URL,
-        // + Instagram/Facebook/TripAdvisor if you have them
+      knowsAbout: [
+        "Georgia travel itineraries",
+        "Private tours in Georgia",
+        "Tbilisi",
+        "Kakheti",
+        "Kazbegi",
+        "Svaneti",
+        "Family travel in Georgia",
       ],
     },
     {
       "@type": "WebApplication",
       "@id": `${siteUrl}/#webapp`,
       name: "TripMate Georgia Itinerary Planner",
-      url: siteUrl,
+      url: `${siteUrl}/#trip-planner`,
       applicationCategory: "TravelApplication",
       operatingSystem: "Any",
       description:
@@ -72,10 +95,7 @@ const structuredData = {
 export default function HomePage() {
   return (
     <div id="top" className="flex min-h-screen flex-col">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+      <JsonLd data={structuredData} />
       <Header />
       <main className="flex-1 scroll-smooth">
         <HeroSection />

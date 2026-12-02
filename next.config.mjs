@@ -28,6 +28,11 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  experimental: {
+    // The TypeScript API path is stable with the project's TypeScript 5.x and
+    // avoids empty CLI output observed with newer Node.js releases.
+    useTypeScriptCli: false,
+  },
   images: {
     remotePatterns: [
       {

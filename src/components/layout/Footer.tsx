@@ -12,6 +12,7 @@ const footerLinks = [
   { label: "Tours", href: "/tours" },
   { label: "Trip Ideas", href: "/trip-ideas" },
   { label: "Blog", href: "/blog" },
+  { label: "About", href: "/about" },
 ];
 
 export function Footer() {

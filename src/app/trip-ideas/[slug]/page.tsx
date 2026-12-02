@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { FAQSection } from "@/components/seo/FAQSection";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { SeoCTA } from "@/components/seo/SeoCTA";
 import { popularTripIdeas } from "@/constants/popular-trip-ideas";
-import { buildFAQJsonLd } from "@/lib/seo/faqJsonLd";
+import { buildTripIdeaJsonLd } from "@/lib/seo/tripIdeaJsonLd";
+import { getSiteUrl } from "@/lib/site";
 
 interface TripIdeaDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -47,19 +49,14 @@ export default async function TripIdeaDetailPage({ params }: TripIdeaDetailPageP
     notFound();
   }
 
-  const faqJsonLd = idea.faq ? buildFAQJsonLd(idea.faq) : null;
+  const jsonLd = buildTripIdeaJsonLd(idea, getSiteUrl());
 
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="container flex-1 py-4">
         <article className="mx-auto max-w-4xl space-y-8">
-          {faqJsonLd ? (
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-            />
-          ) : null}
+          <JsonLd data={jsonLd} />
           <header className="space-y-3">
             <p className="text-xs font-semibold uppercase tracking-wide text-trust">{idea.duration}</p>
             <h1 className="text-4xl font-semibold tracking-tight">{idea.title}</h1>
