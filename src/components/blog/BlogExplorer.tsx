@@ -47,12 +47,12 @@ export function BlogExplorer({ items }: BlogExplorerProps) {
             Explore the guides
           </h2>
           <p className={`mt-2 text-sm ${styles.muted}`}>
-            A little local knowledge goes a long way.
+            Search and filter the stories on this page.
           </p>
         </div>
         <div role="search" className="relative w-full sm:max-w-xs">
           <label htmlFor="blog-search" className="sr-only">
-            Search travel guides
+            Search guides on this page
           </label>
           <Search
             aria-hidden="true"
@@ -63,7 +63,7 @@ export function BlogExplorer({ items }: BlogExplorerProps) {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search places, tips, and stories"
+            placeholder="Search this page"
             className={`${styles.search} [&::-webkit-search-cancel-button]:appearance-none`}
             aria-controls="blog-results"
           />
@@ -112,7 +112,7 @@ export function BlogExplorer({ items }: BlogExplorerProps) {
         <p role="status" aria-live="polite" aria-atomic="true">
           {visibleItems.length}{" "}
           {visibleItems.length === 1 ? "story" : "stories"}
-          {category ? ` in ${category}` : " to inspire your trip"}
+          {category ? ` in ${category}` : " on this page"}
         </p>
         {hasFilters ? (
           <button
