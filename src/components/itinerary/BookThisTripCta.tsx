@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Check, Loader2, MessageCircle, Send } from "lucide-react";
 import { WhatsAppLink } from "@/components/analytics/WhatsAppLink";
 import { trackEvent } from "@/lib/analytics";
@@ -16,15 +16,23 @@ type BookThisTripCtaProps = {
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-/**
- * The page's main conversion point: turns a generated itinerary into a priced private
- * trip request. The server already has the traveler's contact from the planner form.
- */
 export function BookThisTripCta({ shortId, pageUrl, placement }: BookThisTripCtaProps) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
 
-  async function requestQuote() {
+  const [formOpen, setFormOpen] = useState(false);
+  const [method, setMethod] = useState<"email" | "whatsapp">("email");
+  const [contact, setContact] = useState("");
+  const formId = useId();
+  const contactInput = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (formOpen) contactInput.current?.focus();
+  }, [formOpen]);
+
+  async function requestQuote(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === "sending" || status === "sent") return;
     setStatus("sending");
     setError(null);
     trackEvent("booking_request_start", {
@@ -34,9 +42,12 @@ export function BookThisTripCta({ shortId, pageUrl, placement }: BookThisTripCta
     try {
       const response = await fetch(`/api/itinerary/${encodeURIComponent(shortId)}/quote-request`, {
         method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ method, value: contact.trim() }),
       });
       const data = (await response.json().catch(() => ({}))) as { error?: string };
       if (!response.ok) throw new Error(data.error || "Something went wrong.");
+      setContact("");
       setStatus("sent");
       trackEvent("generate_lead", { lead_type: "itinerary_quote", placement });
     } catch (caught) {
@@ -85,18 +96,65 @@ export function BookThisTripCta({ shortId, pageUrl, placement }: BookThisTripCta
               <Check className="h-4 w-4 text-primary" aria-hidden="true" />
               Request sent. We&apos;ll be in touch soon.
             </p>
+          ) : formOpen ? (
+            <form id={formId} onSubmit={requestQuote} className="flex w-full flex-col gap-3 sm:min-w-64">
+              <fieldset disabled={status === "sending"} className="flex flex-col gap-3">
+                <legend className="mb-2 text-sm font-semibold">Where should we send your price?</legend>
+                <div className="flex gap-4 text-sm">
+                  {(["email", "whatsapp"] as const).map((option) => (
+                    <label key={option} className="inline-flex items-center gap-2">
+                      <input
+                        type="radio"
+                        name={`${formId}-method`}
+                        checked={method === option}
+                        onChange={() => {
+                          setMethod(option);
+                          setContact("");
+                          setError(null);
+                        }}
+                        className="accent-primary"
+                      />
+                      {option === "email" ? "Email" : "WhatsApp"}
+                    </label>
+                  ))}
+                </div>
+                <label className="flex flex-col gap-1 text-sm">
+                  {method === "email" ? "Email address" : "WhatsApp number with country code"}
+                  <input
+                    ref={contactInput}
+                    type={method === "email" ? "email" : "tel"}
+                    autoComplete={method === "email" ? "email" : "tel"}
+                    maxLength={method === "email" ? 254 : 40}
+                    placeholder={method === "email" ? "you@example.com" : "+995 555 123 456"}
+                    required
+                    value={contact}
+                    onChange={(event) => {
+                      setContact(event.target.value);
+                      setError(null);
+                    }}
+                    className="w-full rounded-lg border border-background/25 bg-background px-3 py-2 text-base text-foreground"
+                  />
+                </label>
+                <button
+                  type="submit"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground transition hover:bg-primary-hover disabled:opacity-70"
+                >
+                  {status === "sending" ? (
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <Send className="h-4 w-4" aria-hidden="true" />
+                  )}
+                  {status === "sending" ? "Sending…" : "Send price request"}
+                </button>
+              </fieldset>
+            </form>
           ) : (
             <button
               type="button"
-              onClick={() => void requestQuote()}
-              disabled={status === "sending"}
+              onClick={() => setFormOpen(true)}
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground transition hover:bg-primary-hover disabled:opacity-70"
             >
-              {status === "sending" ? (
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              ) : (
-                <Send className="h-4 w-4" aria-hidden="true" />
-              )}
+              <Send className="h-4 w-4" aria-hidden="true" />
               Get my price
             </button>
           )}
