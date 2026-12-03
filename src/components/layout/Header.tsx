@@ -31,6 +31,10 @@ const navLinks = [
     label: "Blog",
     href: "/blog",
   },
+  {
+    label: "About",
+    href: "/about",
+  },
 ];
 
 const plannerHref = "/#trip-planner";
