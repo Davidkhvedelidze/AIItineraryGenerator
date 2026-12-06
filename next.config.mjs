@@ -29,6 +29,8 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   images: {
+    // Serve images directly if the hosting image optimizer is unavailable.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
