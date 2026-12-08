@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { BlogBookingLink } from "./BlogBookingLink";
+import { TourLink } from "@/components/analytics/TourLink";
+import { trackableTourSlug } from "@/lib/tour-analytics";
 import type { BlogCTA as BlogCTAContent } from "@/types/sanity-blog";
 import styles from "./blog.module.css";
 
@@ -26,6 +28,8 @@ export function BlogCTA({
   bookingLocation?: "blog_cta" | "destination_cta";
 }) {
   const content = cta && (cta.title || cta.description) ? cta : defaultCTA;
+  const secondaryTourSlug = content.secondaryButtonLink ? trackableTourSlug(content.secondaryButtonLink) : undefined;
+  const primaryTourSlug = content.primaryButtonLink ? trackableTourSlug(content.primaryButtonLink) : undefined;
   return (
     <section
       className={`grid overflow-hidden rounded-2xl border md:grid-cols-[1fr_240px] ${styles.border} ${styles.soft}`}
@@ -56,7 +60,9 @@ export function BlogCTA({
             className={styles.primaryButton}
           />
           {content.primaryButtonLabel && content.primaryButtonLink ? (
-            <Link
+            primaryTourSlug ? <TourLink tourSlug={primaryTourSlug} clickLocation="blog_cta" className={styles.secondaryButton}>
+              {content.primaryButtonLabel}<ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </TourLink> : <Link
               href={content.primaryButtonLink}
               className={styles.secondaryButton}
             >
@@ -65,7 +71,9 @@ export function BlogCTA({
             </Link>
           ) : null}
           {content.secondaryButtonLabel && content.secondaryButtonLink ? (
-            <Link
+            secondaryTourSlug ? <TourLink tourSlug={secondaryTourSlug} clickLocation="blog_cta" className={styles.secondaryButton}>
+              {content.secondaryButtonLabel}
+            </TourLink> : <Link
               href={content.secondaryButtonLink}
               className={styles.secondaryButton}
             >
