@@ -10,6 +10,7 @@ import { BlogTableOfContents } from "@/components/blog/BlogTableOfContents";
 import { BlogMobileActions } from "@/components/blog/BlogMobileActions";
 import { BlogTourRecommendations } from "@/components/blog/BlogTourRecommendations";
 import { BlogTourSidebar } from "@/components/blog/BlogTourSidebar";
+import { BlogFeaturedTour } from "@/components/blog/BlogFeaturedTour";
 import { ExploreDestinations } from "@/components/destinations/ExploreDestinations";
 import { RelatedPosts } from "@/components/blog/RelatedPosts";
 import { Footer } from "@/components/layout/Footer";
@@ -205,6 +206,7 @@ export default async function BlogPostPage(props: BlogPostPageProps) {
                 />
               </div>
             </div>
+            <BlogFeaturedTour postSlug={post.slug} postTitle={post.title} tours={tours} />
             <div
               className={`grid gap-10 lg:gap-16 xl:relative xl:left-1/2 xl:w-[min(1500px,calc(100vw-3rem))] xl:-translate-x-1/2 xl:grid-cols-[280px_minmax(0,760px)_220px] xl:justify-start xl:gap-8 ${headings.length > 1 ? "lg:grid-cols-[minmax(0,1fr)_250px]" : "mx-auto max-w-3xl xl:mx-0 xl:max-w-none"}`}
             >
