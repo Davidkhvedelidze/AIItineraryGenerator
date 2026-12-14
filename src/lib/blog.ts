@@ -1,5 +1,6 @@
 import type { BlogPost, BlogPostListItem } from "@/types/sanity-blog";
-import { MissingSanityProjectIdError, assertSanityProjectId, sanityClient } from "@/lib/sanity/client";
+import { MissingSanityProjectIdError, assertSanityProjectId } from "@/lib/sanity/client";
+import { fetchSanity } from "@/lib/sanity/fetch";
 import {
   blogPostBySlugQuery,
   blogPostSlugsQuery,
@@ -14,13 +15,16 @@ type BlogPostSlug = {
 const sanityFetchOptions =
   process.env.NODE_ENV === "development" ? { cache: "no-store" as const } : { next: { revalidate: 3600 } };
 
-export async function getAllBlogPosts(): Promise<BlogPostListItem[]> {
+export async function getAllBlogPosts({ throwOnError = false, revalidate }: { throwOnError?: boolean; revalidate?: number } = {}): Promise<BlogPostListItem[]> {
   try {
     assertSanityProjectId();
 
-    return await sanityClient.fetch<BlogPostListItem[]>(blogPostsQuery, {}, sanityFetchOptions);
+    const options = revalidate && process.env.NODE_ENV !== "development"
+      ? { next: { revalidate } }
+      : sanityFetchOptions;
+    return await fetchSanity<BlogPostListItem[]>(blogPostsQuery, {}, options);
   } catch (error) {
-    if (error instanceof MissingSanityProjectIdError) {
+    if (error instanceof MissingSanityProjectIdError || throwOnError) {
       throw error;
     }
 
@@ -44,7 +48,7 @@ export async function getBlogPostsPage(
     const start = (page - 1) * pageSize;
     const end = start + pageSize;
 
-    return await sanityClient.fetch<BlogPostsPage>(
+    return await fetchSanity<BlogPostsPage>(
       blogPostsPageQuery,
       { start, end },
       sanityFetchOptions,
@@ -63,14 +67,14 @@ export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> 
   try {
     assertSanityProjectId();
 
-    return await sanityClient.fetch<BlogPost | null>(blogPostBySlugQuery, { slug }, sanityFetchOptions);
+    return await fetchSanity<BlogPost | null>(blogPostBySlugQuery, { slug }, sanityFetchOptions);
   } catch (error) {
     if (error instanceof MissingSanityProjectIdError) {
       throw error;
     }
 
     console.error(`Failed to fetch Sanity blog post for slug "${slug}":`, error);
-    return null;
+    throw error;
   }
 }
 
@@ -78,7 +82,7 @@ export async function getBlogPostSlugs(): Promise<BlogPostSlug[]> {
   try {
     assertSanityProjectId();
 
-    return await sanityClient.fetch<BlogPostSlug[]>(blogPostSlugsQuery, {}, sanityFetchOptions);
+    return await fetchSanity<BlogPostSlug[]>(blogPostSlugsQuery, {}, sanityFetchOptions);
   } catch (error) {
     if (error instanceof MissingSanityProjectIdError) {
       throw error;
