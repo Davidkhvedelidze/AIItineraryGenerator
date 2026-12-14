@@ -16,6 +16,7 @@ export function TripadvisorReviews() {
 
   return (
     <div ref={container} className="container max-w-6xl">
+      <style>{".eapps-widget-toolbar { display: none !important; }"}</style>
       <div className="elfsight-app-39f48d9f-4f59-4aac-bd7d-93ee0a0fb175" />
     </div>
   );
