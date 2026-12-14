@@ -17,6 +17,7 @@ export function BlogBookingLink({
     | "blog_cta"
     | "blog_cover"
     | "blog_sticky"
+    | "blog_featured"
     | "destination_cta"
     | "destination_cover";
   className?: string;

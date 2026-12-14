@@ -2,8 +2,8 @@ import type { Tour, TourListItem } from "@/types/sanity-tour";
 import {
   MissingSanityProjectIdError,
   assertSanityProjectId,
-  sanityClient,
 } from "@/lib/sanity/client";
+import { fetchSanity } from "@/lib/sanity/fetch";
 import {
   tourBySlugQuery,
   tourSlugsQuery,
@@ -19,17 +19,17 @@ const sanityFetchOptions =
     ? { cache: "no-store" as const }
     : { next: { revalidate: 60 } };
 
-export async function getAllTours(): Promise<TourListItem[]> {
+export async function getAllTours({ throwOnError = false }: { throwOnError?: boolean } = {}): Promise<TourListItem[]> {
   try {
     assertSanityProjectId();
 
-    return await sanityClient.fetch<TourListItem[]>(
+    return await fetchSanity<TourListItem[]>(
       toursQuery,
       {},
       sanityFetchOptions,
     );
   } catch (error) {
-    if (error instanceof MissingSanityProjectIdError) {
+    if (error instanceof MissingSanityProjectIdError || throwOnError) {
       throw error;
     }
 
@@ -42,7 +42,7 @@ export async function getTourBySlug(slug: string): Promise<Tour | null> {
   try {
     assertSanityProjectId();
 
-    return await sanityClient.fetch<Tour | null>(
+    return await fetchSanity<Tour | null>(
       tourBySlugQuery,
       { slug },
       sanityFetchOptions,
@@ -53,7 +53,7 @@ export async function getTourBySlug(slug: string): Promise<Tour | null> {
     }
 
     console.error(`Failed to fetch Sanity tour for slug "${slug}":`, error);
-    return null;
+    throw error;
   }
 }
 
@@ -61,7 +61,7 @@ export async function getTourSlugs(): Promise<TourSlug[]> {
   try {
     assertSanityProjectId();
 
-    return await sanityClient.fetch<TourSlug[]>(
+    return await fetchSanity<TourSlug[]>(
       tourSlugsQuery,
       {},
       sanityFetchOptions,

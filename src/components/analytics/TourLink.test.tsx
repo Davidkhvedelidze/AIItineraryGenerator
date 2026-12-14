@@ -3,7 +3,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { TourLink } from "./TourLink";
 
 afterEach(() => { cleanup(); delete window.gtag; });
-it.each(["tour_card", "itinerary_recommendation", "blog_recommendation"] as const)("tracks only user clicks from %s", (location) => {
+it.each(["tour_card", "itinerary_recommendation", "blog_recommendation", "blog_article", "blog_cta"] as const)("tracks only user clicks from %s", (location) => {
   window.gtag = vi.fn();
   render(<TourLink tourSlug="kazbegi" clickLocation={location}>View tour</TourLink>);
   const link = screen.getByRole("link");

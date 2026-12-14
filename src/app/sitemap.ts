@@ -7,6 +7,9 @@ import { listApprovedGalleryItineraries } from "@/lib/supabase/itineraryRequests
 
 const siteUrl = "https://tripmategeorgia.com";
 
+// Refresh even when a CMS webhook is delayed or unavailable.
+export const revalidate = 300;
+
 function absoluteUrl(path = ""): string {
   return `${siteUrl}${path}`;
 }
@@ -23,13 +26,13 @@ function maxDate(dates: (Date | undefined)[]): Date | undefined {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, tours, communityItineraries, destinations] = await Promise.all([
-    getAllBlogPosts(),
-    getAllTours(),
+    getAllBlogPosts({ throwOnError: true, revalidate: 300 }),
+    getAllTours({ throwOnError: true }),
     listApprovedGalleryItineraries(),
-    getLiveDestinations(),
+    getLiveDestinations({ throwOnError: true }),
   ]);
 
-  const blogDates = posts.map((post) => new Date(post.publishedAt ?? post._updatedAt));
+  const blogDates = posts.map((post) => new Date(post._updatedAt ?? post.publishedAt));
   const tourDates = tours.map((tour) => new Date(tour._updatedAt));
 
   const blogLastModified = maxDate(blogDates);
@@ -81,7 +84,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const blogRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
     url: absoluteUrl(`/blog/${post.slug}`),
-    lastModified: new Date(post.publishedAt ?? post._updatedAt),
+    lastModified: new Date(post._updatedAt ?? post.publishedAt),
     changeFrequency: "monthly",
     priority: 0.7,
   }));

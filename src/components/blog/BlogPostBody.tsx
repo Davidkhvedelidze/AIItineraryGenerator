@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { PortableText } from "@portabletext/react";
 import type { PortableTextBlock } from "@portabletext/types";
+import { TourLink } from "@/components/analytics/TourLink";
+import { trackableTourSlug } from "@/lib/tour-analytics";
 import { getSanityImageUrl } from "@/lib/sanity/image";
 import styles from "./blog.module.css";
 
@@ -63,6 +65,10 @@ export function BlogPostBody({
                 href,
               );
               if (!safe) return <>{children}</>;
+              const tourSlug = trackableTourSlug(href);
+              if (tourSlug) {
+                return <TourLink tourSlug={tourSlug} clickLocation="blog_article">{children}</TourLink>;
+              }
               const external = /^https?:\/\//i.test(href);
               return (
                 <a

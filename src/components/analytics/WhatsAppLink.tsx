@@ -13,6 +13,7 @@ type Props = Omit<ComponentProps<"a">, "onClick" | "onAuxClick"> & {
     | "blog_cta"
     | "blog_cover"
     | "blog_sticky"
+    | "blog_featured"
     | "destination_cta"
     | "destination_cover"
     | "planner_ready"

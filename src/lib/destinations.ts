@@ -1,6 +1,7 @@
 import type { BlogPostListItem } from "@/types/sanity-blog";
 import type { Destination, DestinationListItem } from "@/types/sanity-destination";
-import { MissingSanityProjectIdError, assertSanityProjectId, sanityClient } from "@/lib/sanity/client";
+import { MissingSanityProjectIdError, assertSanityProjectId } from "@/lib/sanity/client";
+import { fetchSanity } from "@/lib/sanity/fetch";
 import {
   liveDestinationBySlugQuery,
   liveDestinationSlugsQuery,
@@ -17,13 +18,13 @@ const sanityFetchOptions =
   process.env.NODE_ENV === "development" ? { cache: "no-store" as const } : { next: { revalidate: 3600 } };
 
 /** Only destinations with isLive == true are ever returned. */
-export async function getLiveDestinations(): Promise<DestinationListItem[]> {
+export async function getLiveDestinations({ throwOnError = false }: { throwOnError?: boolean } = {}): Promise<DestinationListItem[]> {
   try {
     assertSanityProjectId();
 
-    return await sanityClient.fetch<DestinationListItem[]>(liveDestinationsQuery, {}, sanityFetchOptions);
+    return await fetchSanity<DestinationListItem[]>(liveDestinationsQuery, {}, sanityFetchOptions);
   } catch (error) {
-    if (error instanceof MissingSanityProjectIdError) {
+    if (error instanceof MissingSanityProjectIdError || throwOnError) {
       throw error;
     }
 
@@ -36,7 +37,7 @@ export async function getLiveDestinationSlugs(): Promise<DestinationSlug[]> {
   try {
     assertSanityProjectId();
 
-    return await sanityClient.fetch<DestinationSlug[]>(liveDestinationSlugsQuery, {}, sanityFetchOptions);
+    return await fetchSanity<DestinationSlug[]>(liveDestinationSlugsQuery, {}, sanityFetchOptions);
   } catch (error) {
     if (error instanceof MissingSanityProjectIdError) {
       throw error;
@@ -52,14 +53,14 @@ export async function getLiveDestinationBySlug(slug: string): Promise<Destinatio
   try {
     assertSanityProjectId();
 
-    return await sanityClient.fetch<Destination | null>(liveDestinationBySlugQuery, { slug }, sanityFetchOptions);
+    return await fetchSanity<Destination | null>(liveDestinationBySlugQuery, { slug }, sanityFetchOptions);
   } catch (error) {
     if (error instanceof MissingSanityProjectIdError) {
       throw error;
     }
 
     console.error(`Failed to fetch Sanity destination for slug "${slug}":`, error);
-    return null;
+    throw error;
   }
 }
 

@@ -1,3 +1,4 @@
+import { TripadvisorReviews } from "@/components/reviews/TripadvisorReviews";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -149,6 +150,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
               </Link>
             </section>
           )}
+          <TripadvisorReviews />
           <div className="mt-16 sm:mt-20">
             <BlogCTA />
           </div>
