@@ -80,10 +80,10 @@ export default function HomePage() {
       <Header />
       <main className="flex-1 scroll-smooth">
         <HeroSection />
+        <TripadvisorReviews />
         <ExampleItinerary />
         <HowItWorks />
         <PopularTripIdeas />
-        <TripadvisorReviews />
         <CTASection />
       </main>
       <Footer />
