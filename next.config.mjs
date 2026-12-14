@@ -28,8 +28,14 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  experimental: {
+    // The TypeScript API path is stable with the project's TypeScript 5.x and
+    // avoids empty CLI output observed with newer Node.js releases.
+    useTypeScriptCli: false,
+  },
   images: {
-    // Serve images directly if the hosting image optimizer is unavailable.
+    // Sanity already serves transformed images; bypass the hosting image
+    // optimizer so a quota or billing failure cannot hide site imagery.
     unoptimized: true,
     remotePatterns: [
       {

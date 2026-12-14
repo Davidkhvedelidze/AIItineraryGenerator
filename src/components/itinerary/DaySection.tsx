@@ -45,7 +45,8 @@ export function DaySection({
 }: DaySectionProps) {
   const region = cleanText(day.region);
   const title = cleanText(day.title);
-  const numeral = String(day.day ?? index + 1).padStart(2, "0");
+  const dayNumber = day.day ?? index + 1;
+  const numeral = String(dayNumber).padStart(2, "0");
 
   return (
     <article className="relative flex gap-4 sm:gap-6">
@@ -66,7 +67,7 @@ export function DaySection({
         <div className="min-w-0 flex-1 gap-5 md:flex">
           <div className="mt-4 max-w-full space-y-4 md:mt-0">
             <h3 className="font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-              Day {day.day}
+              Day {dayNumber}
               {title ? `: ${title}` : ""}
             </h3>
             <div className="grid gap-2 sm:gap-4 sm:grid-cols-3">
@@ -106,7 +107,7 @@ export function DaySection({
               accommodationCity || cleanText(day.overnightStay)
             }
             tours={tours}
-            dayNumber={day.day}
+            dayNumber={dayNumber}
             tripStartDateTime={tripStartDateTime}
             adults={adults}
             showAccommodation={showAccommodation}
