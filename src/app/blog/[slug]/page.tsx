@@ -1,3 +1,4 @@
+import { TripadvisorReviews } from "@/components/reviews/TripadvisorReviews";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -241,6 +242,7 @@ export default async function BlogPostPage(props: BlogPostPageProps) {
             </div>
             <BlogTourRecommendations tours={recommendedTours} />
           </article>
+          <TripadvisorReviews />
           <div className="mt-16 sm:mt-20">
             <RelatedPosts currentSlug={post.slug} />
           </div>
