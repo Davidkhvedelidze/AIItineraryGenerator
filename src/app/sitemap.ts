@@ -7,8 +7,10 @@ import { listApprovedGalleryItineraries } from "@/lib/supabase/itineraryRequests
 
 const siteUrl = "https://tripmategeorgia.com";
 
-// Refresh even when a CMS webhook is delayed or unavailable.
-export const revalidate = 300;
+// Metadata routes are otherwise prerendered. Generate the XML on request so a
+// failed or delayed webhook cannot leave the entire sitemap frozen indefinitely.
+// Individual CMS fetches retain their own bounded data-cache lifetimes.
+export const dynamic = "force-dynamic";
 
 function absoluteUrl(path = ""): string {
   return `${siteUrl}${path}`;
