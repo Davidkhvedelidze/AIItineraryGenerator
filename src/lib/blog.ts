@@ -1,4 +1,5 @@
 import type { BlogPost, BlogPostListItem } from "@/types/sanity-blog";
+import { rankRelatedBlogPosts } from "@/lib/related-blog-posts";
 import { MissingSanityProjectIdError, assertSanityProjectId } from "@/lib/sanity/client";
 import { fetchSanity } from "@/lib/sanity/fetch";
 import {
@@ -96,5 +97,5 @@ export async function getBlogPostSlugs(): Promise<BlogPostSlug[]> {
 export async function getRelatedBlogPosts(currentSlug: string, limit = 3): Promise<BlogPostListItem[]> {
   const posts = await getAllBlogPosts();
 
-  return posts.filter((post) => post.slug !== currentSlug).slice(0, limit);
+  return rankRelatedBlogPosts(posts, currentSlug, limit);
 }
