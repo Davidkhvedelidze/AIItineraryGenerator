@@ -15,11 +15,12 @@ const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   title: {
-    absolute: "TripMate Georgia: Free AI Itinerary Planner & Private Tours",
+    absolute: "Georgia (Country) AI Trip Planner & Private Tours | TripMate",
   },
   description:
     "Free AI itinerary planner for Georgia — Tbilisi, Kazbegi, Kakheti, Svaneti & more. Get a custom day-by-day route in minutes, then book private tours with hotel pickup.",
   alternates: { canonical: "/" },
+  openGraph: { type: "website", url: "/", title: "Georgia (Country) AI Trip Planner & Private Tours | TripMate", description: "Plan a trip across Georgia with a free AI itinerary and local private tour support.", images: ["/og-image.jpg"] },
 };
 
 const structuredData = {
