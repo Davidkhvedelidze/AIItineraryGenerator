@@ -38,6 +38,7 @@ export async function generateMetadata({ params }: TripIdeaDetailPageProps): Pro
     alternates: {
       canonical: `/trip-ideas/${idea.slug}`,
     },
+    openGraph: { type: "website", url: `/trip-ideas/${idea.slug}`, title: idea.metaTitle, description: idea.metaDescription, images: ["/og-image.jpg"] },
   };
 }
 
