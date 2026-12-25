@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ContactLink } from "@/components/analytics/ContactLink";
 import { TrackedPlannerLink } from "@/components/analytics/TrackedPlannerLink";
 import {
   CONTACT_EMAIL,
@@ -53,18 +54,20 @@ export function Footer() {
           </nav>
         </div>
         <div className="flex flex-col gap-1 sm:items-end">
-          <a
+          <ContactLink
+            kind="email"
             className="inline-flex min-h-11 items-center hover:text-white"
             href={`mailto:${CONTACT_EMAIL}`}
           >
             {CONTACT_EMAIL}
-          </a>
-          <a
+          </ContactLink>
+          <ContactLink
+            kind="phone"
             className="inline-flex min-h-11 items-center hover:text-white"
             href={`tel:${CONTACT_PHONE}`}
           >
             {CONTACT_PHONE_DISPLAY}
-          </a>
+          </ContactLink>
         </div>
       </div>
       <div className="container mt-6 border-t border-background/15 pt-6 text-xs text-background/60">
