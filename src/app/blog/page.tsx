@@ -49,6 +49,7 @@ export async function generateMetadata({
     alternates: {
       canonical: isFirstPage ? "/blog" : `/blog?page=${currentPage}`,
     },
+    openGraph: { type: "website", url: isFirstPage ? "/blog" : `/blog?page=${currentPage}`, title: isFirstPage ? "Georgia Travel Blog" : `Georgia Travel Blog — Page ${currentPage}`, description: "Read practical Georgia travel guides and itinerary tips.", images: ["/og-image.jpg"] },
   };
 }
 

@@ -106,7 +106,7 @@ export function HeroSection() {
           animate="show"
           className="relative z-20 mx-auto w-full max-w-2xl px-6 pt-10 text-center font-serif text-3xl font-semibold leading-tight text-foreground sm:text-4xl md:text-5xl lg:mx-0 lg:px-10 lg:pt-16 lg:text-left lg:text-4xl xl:text-[44px]"
         >
-          Plan your perfect Georgia trip with AI, free
+          Plan your trip to Georgia, the country, with a free AI planner
         </motion.h1>
       </div>
 

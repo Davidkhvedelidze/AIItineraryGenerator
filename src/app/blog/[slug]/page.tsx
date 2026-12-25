@@ -49,6 +49,7 @@ export async function generateMetadata(props: BlogPostPageProps): Promise<Metada
     title: post.metaTitle || post.title,
     description: post.metaDescription || post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
+    openGraph: { type: "article", url: `/blog/${post.slug}`, title: post.metaTitle || post.title, description: post.metaDescription || post.excerpt, images: [getSanityImageUrl(post.mainImage, { width: 1200, height: 630, fit: "crop" }) || "/og-image.jpg"] },
   };
 }
 
