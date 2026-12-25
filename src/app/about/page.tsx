@@ -12,10 +12,11 @@ import {
 import { getSiteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About TripMate Georgia",
+  title: { absolute: "About Us: Local Guides Behind TripMate Georgia" },
   description:
     "Learn how TripMate Georgia by Must See Georgia combines a free AI itinerary planner with local private tours and direct travel support.",
   alternates: { canonical: "/about" },
+  openGraph: { type: "website", url: "/about", title: "About TripMate Georgia", description: "Learn about TripMate Georgia and the local travel support behind its private tours.", images: ["/og-image.jpg"] },
 };
 
 const services = [

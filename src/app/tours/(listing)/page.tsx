@@ -9,10 +9,11 @@ import { getAllTours } from "@/lib/tours";
 import { buildWhatsAppUrl } from "@/lib/contact";
 
 export const metadata: Metadata = {
-  title: "Private Tours in Georgia — TripMate Georgia",
+  title: { absolute: "Private Tours in Georgia (Country) from Tbilisi | TripMate" },
   description:
     "Book private Georgia tours with local driver support, custom routes, direct booking, and family-friendly planning for Gulf and GCC travelers.",
   alternates: { canonical: "/tours" },
+  openGraph: { type: "website", url: "/tours", title: "Private Tours in Georgia from Tbilisi", description: "Explore private Georgia tours with local driver support and flexible routes.", images: ["/og-image.jpg"] },
 };
 
 export default async function ToursPage() {
