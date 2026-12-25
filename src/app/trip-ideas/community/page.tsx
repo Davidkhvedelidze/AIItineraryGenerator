@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   description:
     "Browse real, AI-planned Georgia itineraries shared by other travelers — day-by-day routes across Tbilisi, Kazbegi, Svaneti, Kakheti, and more.",
   alternates: { canonical: "/trip-ideas/community" },
+  openGraph: { type: "website", url: "/trip-ideas/community", title: "Community Trip Ideas", description: "Browse Georgia itineraries shared by travelers.", images: ["/og-image.jpg"] },
 };
 
 export default async function CommunityGalleryPage() {
