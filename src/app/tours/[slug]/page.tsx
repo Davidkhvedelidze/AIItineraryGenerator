@@ -25,7 +25,8 @@ import { buildFAQJsonLd } from "@/lib/seo/faqJsonLd";
 import { getSanityImageUrl, hasSanityImage } from "@/lib/sanity/image";
 import { getSiteUrl } from "@/lib/site";
 import { getAllTours, getTourBySlug, getTourSlugs } from "@/lib/tours";
-import type { Tour, TourPricingTier, TourReview } from "@/types/sanity-tour";
+import { buildTourOffers } from "@/lib/tour-offers";
+import type { Tour, TourReview } from "@/types/sanity-tour";
 
 type TourPageProps = {
   params: Promise<{ slug: string }>;
@@ -71,37 +72,6 @@ function getBookingBoxTour(tour: Tour): TourBookingBoxTour {
     directBookingCtaTitle: tour.directBookingCtaTitle,
     directBookingCtaText: tour.directBookingCtaText,
   };
-}
-
-function buildTourOffers(tour: Tour, pageUrl: string) {
-  const tiers = tour.pricingTiers?.filter(
-    (tier): tier is TourPricingTier & { price: number } => typeof tier.price === "number",
-  );
-
-  if (tiers && tiers.length > 1) {
-    const prices = tiers.map((tier) => tier.price);
-    return {
-      "@type": "AggregateOffer",
-      lowPrice: Math.min(...prices),
-      highPrice: Math.max(...prices),
-      priceCurrency: tiers[0].currency || tour.currency || "USD",
-      offerCount: tiers.length,
-      url: pageUrl,
-    };
-  }
-
-  if (typeof tour.priceFrom === "number" && tour.priceFrom > 0) {
-    return {
-      "@type": "Offer",
-      price: tour.priceFrom,
-      priceCurrency: tour.currency || "USD",
-      availability: "https://schema.org/InStock",
-      url: pageUrl,
-      description: tour.priceNote || undefined,
-    };
-  }
-
-  return undefined;
 }
 
 function buildTourJsonLd(tour: Tour, imageUrl: string | null, pageUrl: string, siteUrl: string) {
