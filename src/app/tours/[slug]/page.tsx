@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CheckCircle2, Info, MinusCircle } from "lucide-react";
 import { ExploreDestinations } from "@/components/destinations/ExploreDestinations";
 import { FAQSection } from "@/components/seo/FAQSection";
+import { TripadvisorReviews } from "@/components/reviews/TripadvisorReviews";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import {
@@ -479,6 +480,10 @@ export default async function TourDetailPage(props: TourPageProps) {
                 <TourBookingBox tour={bookingTour} compact />
               </div>
             </div>
+
+            <section aria-label="TripMate Georgia customer reviews">
+              <TripadvisorReviews />
+            </section>
 
             {relatedTours.length > 0 ? (
               <section className="space-y-5">
