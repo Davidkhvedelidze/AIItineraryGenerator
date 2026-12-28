@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 import { Menu, MessageCircle, Sparkles, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import Logo from "../../../public/logo.png";
+import Logo from "../../../public/tripmate-georgia-mountain-logo.png";
 
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -82,22 +82,15 @@ export function Header() {
           className="group inline-flex items-center gap-3 rounded-full pr-2 transition-opacity hover:opacity-90"
           aria-label="TripMate Georgia home"
         >
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-card ring-1 ring-border transition-transform group-hover:scale-105">
+          <span className="relative block h-10 w-[168px] overflow-hidden sm:h-12 sm:w-[224px]">
             <Image
               src={Logo}
-              alt="TripMate Georgia"
-              className="h-9 w-9 object-contain"
+              alt=""
+              fill
+              sizes="(min-width: 640px) 224px, 168px"
+              className="object-cover"
               priority
             />
-          </span>
-
-          <span className="leading-tight">
-            <span className="block font-serif text-base font-semibold tracking-normal text-foreground sm:text-lg">
-              TripMate Georgia
-            </span>
-            <span className="hidden text-xs font-medium text-muted-foreground sm:block md:hidden lg:block">
-              Local private trips, planned with care
-            </span>
           </span>
         </Link>
         <div className="flex">
