@@ -4,6 +4,13 @@ function isPositivePrice(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value) && value > 0;
 }
 
+export function getAdultPriceTiers(tiers?: TourPricingTier[]): (TourPricingTier & { price: number })[] {
+  return (tiers ?? []).filter(
+    (tier): tier is TourPricingTier & { price: number } =>
+      isPositivePrice(tier.price) && Boolean(tier.label?.toLowerCase().includes("adult")),
+  );
+}
+
 function formatPrice(price: number, currency?: string) {
   const currencyCode = currency || "USD";
 
@@ -21,9 +28,7 @@ function formatPrice(price: number, currency?: string) {
 
 function getLowestTier(tiers?: TourPricingTier[]) {
   const pricedTiers = tiers?.filter((tier) => isPositivePrice(tier.price)) ?? [];
-  const adultTiers = pricedTiers.filter((tier) =>
-    tier.label?.toLowerCase().includes("adult"),
-  );
+  const adultTiers = getAdultPriceTiers(tiers);
   const candidates = adultTiers.length > 0 ? adultTiers : pricedTiers;
 
   return candidates.reduce<TourPricingTier | null>((lowest, tier) => {
