@@ -13,6 +13,8 @@ const footerLinks = [
   { label: "Trip Ideas", href: "/trip-ideas" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
+  { label: "Tours from Kuwait", href: "/georgia-tour-packages-from-kuwait" },
+  { label: "Travel agency partners", href: "/georgia-dmc-gcc-travel-agencies" },
 ];
 
 export function Footer() {

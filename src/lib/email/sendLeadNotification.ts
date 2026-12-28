@@ -2,7 +2,7 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 import { escapeHtml, trySendViaResend } from "@/lib/email/resend";
 import type { TripFormData } from "@/types/trip";
 
-export type LeadType = "planner" | "tour_booking" | "itinerary_quote";
+export type LeadType = "planner" | "tour_booking" | "itinerary_quote" | "agency_partnership";
 
 /** A lead normalized from any of the site's forms, ready to email to the team. */
 export type Lead = {
@@ -27,6 +27,7 @@ const TYPE_LABELS: Record<LeadType, string> = {
   planner: "AI itinerary",
   tour_booking: "Tour booking request",
   itinerary_quote: "Price request for itinerary",
+  agency_partnership: "Agency partnership enquiry",
 };
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
