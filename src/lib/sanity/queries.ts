@@ -14,6 +14,7 @@ const blogPostListFields = groq`
   excerpt,
   category,
   tags,
+  "destinationIds": destinations[]._ref,
   publishedAt,
   mainImage,
   metaTitle,

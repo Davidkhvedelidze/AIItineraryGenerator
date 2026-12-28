@@ -18,6 +18,7 @@ export type BlogPostListItem = {
   excerpt?: string;
   category?: string;
   tags?: string[];
+  destinationIds?: string[];
   publishedAt?: string;
   mainImage?: SanityImage;
   metaTitle?: string;
