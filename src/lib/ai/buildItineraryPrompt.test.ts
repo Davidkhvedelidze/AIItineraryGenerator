@@ -40,8 +40,8 @@ describe("buildItineraryPrompt date ordering", () => {
   it("sends dates only when the form's flight times are placeholders", () => {
     const prompt = buildItineraryPrompt({ ...formData, flightTimesUnknown: true });
 
-    expect(prompt).toContain("Arrival date: 2026-08-01 (flight time not provided");
-    expect(prompt).toContain("Departure date: 2026-08-06 (flight time not provided");
+    expect(prompt).toContain("Arrival date: 2026-08-01 (flight time unknown: do not assume an arrival hour)");
+    expect(prompt).toContain("Departure date: 2026-08-06 (flight time unknown: do not assume a departure hour)");
     expect(prompt).not.toContain("T10:00:00");
     expect(prompt).not.toContain("T18:00:00");
   });
