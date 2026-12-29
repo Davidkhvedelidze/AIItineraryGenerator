@@ -23,12 +23,12 @@ async function requestCompletion(client: OpenAI, prompt: string): Promise<Itiner
   try {
     const completion = await client.chat.completions.create(
       {
-        model: process.env.OPENAI_MODEL?.trim() || "gpt-4o-mini",
+        model: process.env.ITINERARY_MODEL?.trim() || "gpt-6.1-terra",
         messages: [
           { role: "system", content: ITINERARY_SYSTEM_PROMPT },
           { role: "user", content: prompt },
         ],
-        temperature: 0.3,
+        reasoning_effort: "medium",
         response_format: zodResponseFormat(itineraryResultSchema, "itinerary_result"),
       },
       { signal: controller.signal },

@@ -39,7 +39,7 @@ Create `.env.local`:
 ```bash
 OPENAI_API_KEY=your_api_key_here
 # Optional:
-# OPENAI_MODEL=gpt-4o-mini
+# ITINERARY_MODEL=gpt-6.1-terra
 # OPENAI_TIMEOUT_MS=45000
 NEXT_PUBLIC_SITE_URL=https://your-production-domain.com
 NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
@@ -60,7 +60,7 @@ Use `.env.example` as the deployment variable checklist.
 | Variable | Purpose |
 | --- | --- |
 | `OPENAI_API_KEY` | Server-side OpenAI credential, required for itinerary generation. |
-| `OPENAI_MODEL` | Chat completion model (defaults to `gpt-4o-mini`). |
+| `ITINERARY_MODEL` | Itinerary model (defaults to `gpt-6.1-terra`). The previous `OPENAI_MODEL` setting is no longer used for itinerary generation. |
 | `OPENAI_TIMEOUT_MS` | Timeout for the OpenAI request before it's treated as a failure and retried once (defaults to `45000`). |
 | `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` | Used to log itinerary requests and to run the durable rate limiter's RPC. Optional — the app degrades gracefully (best-effort logging, in-memory-only rate limiting) if unset. |
 | `ITINERARY_RATE_LIMIT` / `ITINERARY_RATE_LIMIT_WINDOW_SECONDS` | Requests allowed per identifier (hashed IP+email) per window. |

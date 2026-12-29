@@ -5,7 +5,7 @@
 Add these in Vercel Project Settings before deploying. Local files such as `.env`, `.env.local`, and `.env.production` are not used by Vercel production unless the same values are added to the Vercel project environment variables.
 
 - `OPENAI_API_KEY`
-- `OPENAI_MODEL`
+- `ITINERARY_MODEL` (optional; defaults to `gpt-6.1-terra`; the old `OPENAI_MODEL` setting is ignored)
 - `SUPABASE_URL`
 - `SUPABASE_SERVICE_ROLE_KEY`
 - `NEXT_PUBLIC_SITE_URL`
